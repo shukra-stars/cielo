@@ -46,3 +46,4 @@ body{--bg:light-dark(#F4F5FA,#0B1020);--panel:light-dark(#FFFFFF,#151B2F);--camp
 body #caja{background:#0E1430}
 body #op{box-shadow:0 10px 26px rgba(5,8,20,.35)}
 .sin[data-pagina=inicio] #invita{border:1px solid var(--lin)}
+.pie{font-size:13px;margin:12px 0 0;line-height:1.45}
