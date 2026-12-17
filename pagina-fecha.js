@@ -119,7 +119,7 @@ $('#mas').onclick=()=>{if(z===1){z=2;cv.style.touchAction='none';centra()}else a
 const ded=new Map();let mov=0,pin=0;const pq=e=>{const r=cv.getBoundingClientRect(),q=cv.width/r.width;return[(e.clientX-r.left)*q,(e.clientY-r.top)*q]};
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ded.set(e.pointerId,pq(e));mov=0;pin=0};
 cv.onpointermove=e=>{const a=ded.get(e.pointerId);if(!a)return;const b=pq(e);ded.set(e.pointerId,b);mov+=abs(b[0]-a[0])+abs(b[1]-a[1]);if(ded.size===2){const[p,q]=[...ded.values()],n=hypot(p[0]-q[0],p[1]-q[1]);if(pin)acerca(n/pin,[(p[0]+q[0])/2,(p[1]+q[1])/2]);pin=n}else if(z>1){cx-=(b[0]-a[0])/esca();cy+=(b[1]-a[1])/esca();lim();mapa()}};
-cv.onpointerup=cv.onpointercancel=e=>{const a=ded.get(e.pointerId);ded.delete(e.pointerId);pin=0;if(e.type==='pointerup'&&a&&mov<8){let m=24*cv.width/cv.clientWidth,g;for(const c of C){const[p,q]=aP(c.s),d=hypot(p-a[0],q-a[1])-(c.h>1500?5:c.h>400?2:0);if(d<m){m=d;g=c}}if(g)elige(g)}};
+cv.onpointerup=cv.onpointercancel=e=>{const a=ded.get(e.pointerId);ded.delete(e.pointerId);pin=0;if(e.type==='pointerup'&&a&&mov<8){let m=24*cv.width/cv.clientWidth,g;for(const c of C){const[p,q]=aP(c.s),d=hypot(p-a[0],q-a[1])-(c.h>1500?5:c.h>400?2:0);if(d<m){m=d;g=c}}if(g&&!document.body.classList.contains('fijo'))elige(g)}};
 cv.addEventListener('wheel',e=>{if(z===1&&e.deltaY>0)return;e.preventDefault();acerca(Math.exp(-max(-120,min(120,e.deltaY))*.002),pq(e))},{passive:false});
 
 // ------------------------------------------------ las cuatro vistas

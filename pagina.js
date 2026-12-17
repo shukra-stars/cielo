@@ -67,7 +67,7 @@ function pinta(){const jd=CIELO.deFecha(est.ms),q=L.lagna(est.ms,est.c.lat,est.c
  const d=ponFecha(),z=huso();zs.options[0].textContent=est.c.n+(est.z==='auto'?z.sol?' · la de su Sol':' · '+desf(z.min):'');zs.value=est.z;if(document.activeElement!==ciu)ciu.value=est.c.n+', '+pais(est.c.p);
  const dif=v(L0.luna-L0.sol),fase=['luna nueva','luna creciente','cuarto creciente','luna gibosa que crece','luna llena','luna gibosa que mengua','cuarto menguante','luna menguante'][floor((dif+22.5)/45)%8];
  const t=d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
- const tx=gira&&vista==='niveles'?t[0].toUpperCase()+t.slice(1)+'.'+(+vel.value>40?' A esta velocidad la Luna no se dibuja: da una vuelta cada tercio de segundo.':' El tiempo corre. ← es que va hacia atrás.'):t[0].toUpperCase()+t.slice(1)+'. '+(hs>-.8?'Es de día':hs>-18?'Es el crepúsculo':'Es de noche')+', con '+fase+'. ← es que va hacia atrás.'+(d.getUTCFullYear()<1583?' Antes de 1583, la fecha va en el calendario de hoy.':'');if($('#res').textContent!==tx)$('#res').textContent=tx;
+ const tx=gira&&vista==='niveles'?t[0].toUpperCase()+t.slice(1)+'.'+(+vel.value>40?' A esta velocidad la Luna no se dibuja: da una vuelta cada tercio de segundo.':' El tiempo corre. ← es que va hacia atrás.'):t[0].toUpperCase()+t.slice(1)+'. '+(hs>-.8?'Es de día':hs>-18?'Es el crepúsculo':'Es de noche')+', con '+fase+(document.body.matches('.sin[data-pagina=inicio]')?'.':'. ← es que va hacia atrás.')+(d.getUTCFullYear()<1583?' Antes de 1583, la fecha va en el calendario de hoy.':'');if($('#res').textContent!==tx)$('#res').textContent=tx;
  ponVista(q);if(vista==='niveles'&&cN&&cN.foco)ficha(cN.foco)}
 const BORDE=L.BORDE;const FR=[['#8FB35A',-50,-40],['#C79A58',-40,-29],['#D9BE55',-29,-18],['#A9C06A',18,29],['#CDA94A',29,40],['#E9CF78',40,50]];
 function terreno(x,ox,oy,k,u,de){const aP=([a,b])=>[ox+a*k,oy-b*k],cir=(a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()};cir(ox,oy,BORDE*k,'#1F6F8F');cir(ox,oy,53*k,'#4A9DB0');x.save();x.beginPath();x.arc(ox,oy,50*k,0,7);x.clip();
@@ -94,7 +94,7 @@ $('#tN').onclick=()=>cN.ve(null);$('#mN').onclick=()=>cN.ve('mundo');$('#arN').o
 $('#tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=vista==='plano'?'niveles':'plano';ve(k);$(k==='plano'?'#tP':'#tV').focus()}};
 document.fonts?.ready.then(()=>pinta());
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({c:[est.c.n,est.c.p],ms:est.ms,z:est.z,m:vista}));
-const arranca=d=>{if(d?.c){const c=C.find(c=>c.n===d.c[0]&&c.p===d.c[1]);if(c)est={c,ms:d.ms,z:d.z}}ve(d?.m==='plano'?'plano':'niveles')};
+const arranca=d=>{if(d?.c){const c=C.find(c=>c.n===d.c[0]&&c.p===d.c[1]);if(c)est={c,ms:d.ms,z:d.z}}ve(d?.m==='plano'||document.body.dataset.pagina==='inicio'?'plano':'niveles')};
 hot?.ready?hot.ready(arranca):arranca(hot?.data);
 window.__pag={get est(){return est},C,pon:(n,p,l)=>{const c=C.find(c=>c.n===n&&(!p||c.p===p));if(!c)return null;est.c=c;est.z='auto';if(l!=null)est.ms=L.aUTC(l,c.z,c.lon);pinta();return c},ve,get gira(){return!!gira}};
 }
