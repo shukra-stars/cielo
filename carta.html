@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi carta natal y sus yogas</title>
+<meta name="description" content="Tu carta natal védica: ascendente, planetas, nakṣatra, tithi, mahādaśā y los yogas que se forman, con lo que dicen los textos clásicos y su verso.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233A1522'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFB02E'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%23E9ECF5' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="cuenta.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EDA894,#3A1522);--panel:light-dark(#F7CDBE,#522032);--ink:light-dark(#35101A,#FBE6DC);--sua:light-dark(#6E2F38,#E3B0A6);--ac:light-dark(#A3123A,#FF6F86);--acT:light-dark(#FFF6F0,#35101A);--campo:light-dark(#FFF3EC,#6B2C40);--lin:light-dark(#C9705E,#8A4356)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}html.quieta{overflow:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Tiro Devanagari Sanskrit","Noto Serif",serif;font-weight:400;line-height:1.1;margin:0}
+main{display:grid;grid-template-columns:432px minmax(0,1fr);gap:clamp(16px,2.4vw,36px);max-width:1480px;margin:auto;padding:22px max(2.4vw,16px) 30px;align-items:start}
+h1{font-size:clamp(32px,3.4vw,44px)}h2{font-size:25px;margin-bottom:6px}
+#res{margin:6px 0 16px;color:var(--sua)}
+label{display:block;font-size:14px;color:var(--sua)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);border:0;border-radius:8px;height:44px}
+input,select{display:block;width:100%;background:var(--campo);padding:0 11px;margin-top:3px}
+button{background:var(--panel);padding:0 13px;cursor:pointer}button:hover{background:var(--campo)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ac);color:var(--acT);font-weight:600}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.dos{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin:10px 0}
+.bts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.bts button{flex:1 1 auto}
+#mv{display:flex;gap:6px;margin:-6px 0 14px}#mv>*{flex:1 1 0}#mv select{margin:0}button:disabled{opacity:.45;cursor:default}.oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cb{position:relative}#op{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:5px;list-style:none;background:var(--campo);border-radius:8px;box-shadow:0 10px 26px rgba(40,5,15,.35);max-height:330px;overflow:auto}
+#op li{padding:8px 9px;border-radius:6px;cursor:pointer;line-height:1.3}#op li small{display:block;font-size:13px;color:var(--sua)}#op li[aria-selected=true],#op li:hover{background:var(--panel)}#op li.no{cursor:default;background:none}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-top:6px}
+th{text-align:left;font-size:13px;font-weight:400;color:var(--sua);padding:2px 6px 4px 0}td{padding:0 6px 0 0;height:31px;border-top:1px solid var(--lin);white-space:nowrap}td:last-child,th:last-child{padding-right:0;text-align:right}
+td i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid currentColor}
+td button{height:30px;padding:0;background:none;font-size:15px;text-decoration:underline;text-decoration-color:var(--lin);text-underline-offset:3px}td button:hover{background:none;color:var(--ac)}
+.re{color:var(--ac);margin-left:4px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fte{font-size:14px;color:var(--sua)}
+#caja{position:relative;height:calc(100vh - 96px);min-height:520px;max-height:980px;border-radius:14px;overflow:hidden;background:#2A1740}#l3,#r3,#lN,#rN{position:absolute;inset:0;width:100%;height:100%;display:block}#l3,#lN{touch-action:none;cursor:grab}#l3:active,#lN:active{cursor:grabbing}#l3:focus-visible,#lN:focus-visible{outline-offset:-4px}#r3,#rN{pointer-events:none}#zoom3{position:absolute;right:10px;top:10px;display:flex;gap:6px}#v3,#tN{position:absolute;left:10px;top:10px}.ab{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}#sN{position:absolute;right:10px;top:60px;display:flex;flex-direction:column;gap:6px}#sN button{font-size:15px}#caja{overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}#caja::after{content:'';position:absolute;left:0;top:100%;width:1px;height:1px}#gN{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}#ay{margin:8px 0 0;color:var(--sua);font-size:14px}#nk{margin:12px 0 0}#ay:not([hidden])+#nk{margin-top:8px}
+.pie{margin:12px auto 0;max-width:68ch}.pie p{margin:0 0 6px}
+#notas{background:var(--panel);padding:30px max(2.4vw,16px) 40px}#notas>div{max-width:1330px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 36px}#notas p{margin:6px 0 0;max-width:66ch}#notas h3{font-size:21px}
+a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);gap:16px}#izq{display:contents}#arriba{order:0}#vista{order:1}#tb{order:2}#caja{height:78vh;min-height:440px}}
+@media(max-width:520px){#tabs button{flex:1 1 40%}#caja{margin:0 -16px;border-radius:0}#gN{bottom:62px}}
+@media(max-width:430px){table,td button{font-size:13px}td,th{padding-right:3px}td i{width:10px;height:10px;margin-right:4px}}
+#ir{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px}#ir a{padding:7px 0;color:var(--sua)}#ir a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
+</style></head><body data-pagina="carta" class="sin fijo">
+<main>
+ <div id="izq"><div id="arriba"><nav id="ir" aria-label="Páginas"><a href="./">Inicio</a><a href="carta.html" aria-current="page">Mi carta</a><a href="niveles.html">Por niveles y plano</a><a href="fecha.html">Rueda, mapa y tu ciudad</a></nav><h1>Mi carta</h1><p id="res">Tu carta natal, los yogas que se forman y lo que dicen los libros antiguos de la India.</p>
+  <div id="eleg" hidden><div id="campos"><div id="cb"><label for="ciu">Ciudad</label><input id="ciu" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="op" aria-autocomplete="list" placeholder="Escribe el nombre"><ul id="op" role="listbox" aria-label="Ciudades" hidden></ul></div>
+  <div class="dos"><label for="fec">Fecha<input id="fec" type="date" min="0001-01-01" max="2999-12-31"></label><label for="hor">Hora<input id="hor" type="time"></label></div>
+  <label for="zon">Hora de<select id="zon"></select></label>
+  <div class="bts"><button id="ya">Ahora</button><button data-d="-1440" aria-label="Un día antes">−1 día</button><button data-d="1440" aria-label="Un día después">+1 día</button><button data-d="-60" aria-label="Una hora antes">−1 h</button><button data-d="60" aria-label="Una hora después">+1 h</button></div>
+  <div id="mv"><button id="dia" aria-pressed="false">Mover el tiempo</button><label for="vel" id="velo"><span class="oc">Velocidad</span><select id="vel"><option value="3">3 días por segundo</option><option value="15" selected>15 días por segundo</option><option value="90">3 meses por segundo</option></select></label></div></div></div></div>
+  <div id="invita" hidden><h2>Mira tu carta natal</h2><p>Entra con tu cuenta y pon tu fecha, hora y ciudad de nacimiento. Verás tu carta, los yogas que se forman y lo que dicen de ella los textos clásicos.</p><button type="button">Entrar o registrarme</button></div>
+ </div>
+ <div id="carta" hidden>
+ <nav id="sal" aria-label="Partes de la carta"><a href="#yogas">Yogas</a><a href="#luna">Luna y tithi</a><a href="#planetas">Planetas</a><a href="#casas" id="aCa">Casas</a><a href="#periodos">Mahādaśā</a></nav>
+ <p class="avi">Son frases resumidas de libros de hace siglos, no predicciones. Los propios textos dicen que el efecto solo es completo si los planetas son fuertes <span class="ref">BJ 17.13</span>.</p>
+ <section id="natal" class="dosc"><div><div id="dib"></div><div class="fila"><button type="button" id="nor">Estilo del norte</button><button type="button" id="sur">Estilo del sur</button></div></div>
+ <div class="ta"><table><thead><tr><th>Astro</th><th>Signo</th><th>Nakṣatra y pada</th><th>Casa</th></tr></thead><tbody id="lista"></tbody></table><p class="no">← es que va hacia atrás. En el dibujo del norte, los números son los signos: 1 es Aries y 12 es Piscis.</p></div></section>
+ <section id="yogas"><h2>Yogas</h2><p id="yoN"></p><div id="yoL"></div><details class="nof"><summary>Yogas que buscamos y no se forman</summary><p id="yoX"></p></details></section>
+ <section id="luna"><h2>Tu Luna y tu tithi</h2><div class="rej" id="luT"></div></section>
+ <section id="planetas"><h2>Los planetas</h2><div class="ple" id="plL"></div></section>
+ <section id="casas"><h2>Las doce casas</h2><div class="ta"><table><thead><tr><th>Casa</th><th>Signo y de qué trata</th><th>Su señor</th><th>Quién está</th></tr></thead><tbody id="caL"></tbody></table></div></section>
+ <section id="periodos"><h2>Mahādaśā, los períodos de la vida</h2><p>Los 120 años se reparten entre nueve astros, empezando por el regente del nakṣatra de tu Luna <span class="ref">BPHS 46.12–16</span>. Si la hora de nacimiento falla unos minutos, las fechas se mueven días o semanas; si falla una hora, varios meses.</p><p id="peA" class="di"></p><p id="peN" class="avi" hidden>Para calcularlos hace falta la hora de nacimiento.</p><div class="ple" id="peL"></div></section>
+ <section id="fuentes"><h2>De dónde sale</h2><ul id="fuL"></ul>
+ <p>Los versos se leyeron en traducciones escaneadas y se resumieron con palabras nuestras. Dejamos fuera lo que algunos dicen sobre enfermedades, muerte, vida sexual, mujeres y castas.</p>
+ <p><b>Lo que decidimos nosotros:</b> los signos van según Lahiri, cada signo cuenta como una casa entera, Rāhu y Ketu son los cruces medios y «planeta fuerte» quiere decir en su signo o exaltado, porque los versos no lo precisan. Otros programas pueden dar yogas distintos por eso.</p>
+ <p>«Kāla Sarpa», muy conocido hoy, no aparece en ninguno de estos libros, y por eso no está. «Budha-Āditya» y «Candra-Maṅgala» tampoco salen con ese nombre; sí los versos sobre esas parejas.</p></section>
+ </div>
+</main>
+<script src="estrellas.js"></script><script src="cielo.js"></script><script src="lugar.js"></script><script src="ciudades.js"></script><script src="carta.js"></script><script src="lecturas.js"></script><script src="pagina-carta.js"></script><script src="clave.js"></script><script src="cuenta.js"></script><script src="datos.js"></script>
+</body></html>

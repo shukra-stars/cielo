@@ -1,0 +1,92 @@
+/* La página «Cielo por niveles»: ciudad, fecha y hora, la tabla y las dos vistas. Buena parte viene de pagina.js de «Cielo de una fecha». */
+{
+const $=s=>document.querySelector(s),{PI,sin,cos,abs,floor,round,max,min,hypot}=Math,D=PI/180,L=LUGAR,v=L.v;
+const SIG=['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
+const AST=[['sol','Sol','#F58A1F'],['luna','Luna','#FFFFFF'],['mercurio','Mercurio','#A08C7A'],['venus','Venus','#F3DFA8'],['marte','Marte','#D9532C'],['jupiter','Júpiter','#DDA873'],['saturno','Saturno','#E9D49A'],['rahu','Rāhu','#2B2A5E'],['ketu','Ketu','#8A5F38']];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ’'ʻ]/g,'').toLowerCase().trim(),dos=n=>String(n).padStart(2,'0');
+const grad=g=>{const m=floor(g*60+1e-6);return floor(m/60)+'°'+dos(m%60)+'′'};
+let nomP;try{nomP=new Intl.DisplayNames('es',{type:'region'})}catch(e){}
+const pais=c=>{try{return nomP?nomP.of(c):c}catch(e){return c}};
+
+
+// ------------------------------------------------ ciudades
+const C=CIUDADES.filas.split('\n').map(l=>{const [n,p,a,o,z,h]=l.split('|');return{n,p,lat:+a,lon:+o,z:CIUDADES.husos[+z],h:+h,q:norm(n)}});
+for(const c of C)if(!L.vale(c.z))c.z=c.z==='America/Coyhaique'?'America/Santiago':'sol';
+const punto=c=>grad(abs(c.lat))+(c.lat<0?' S':' N')+', '+grad(abs(c.lon))+(c.lon<0?' O':' E');
+let vista='niveles',c3=null,cN=null,tope3=false;for(const c of C)c.s=L.sitio(c.lat,c.lon);
+let est={c:null,ms:Date.now(),z:'auto'},naks=-1,fijo=false,sigue='luna';// el nakshatra marcado sigue a la Luna, o al astro al que te acercas
+try{const g=JSON.parse(localStorage.getItem('cielo-ciudad')||'null');if(g)est.c=C.find(c=>c.n===g[0]&&c.p===g[1])}catch(e){}
+if(!est.c){const z=Intl.DateTimeFormat().resolvedOptions().timeZone;est.c=C.filter(c=>c.z===z).sort((a,b)=>b.h-a.h)[0]||C.find(c=>c.n==='Ujjain')||C[0]}
+const zona=()=>est.z==='auto'?est.c.z:est.z==='sol'?'sol':+est.z,huso=()=>L.huso(zona(),est.c.lon,est.ms);
+const desf=m=>'UTC'+(m<0?'−':'+')+floor(abs(m)/60)+(round(abs(m)%60)?':'+dos(round(abs(m)%60)):'');
+
+// ------------------------------------------------ buscar ciudad
+let hall=[],sel=0;const op=$('#op'),ciu=$('#ciu'),porTam=[...C].sort((a,b)=>b.h-a.h);
+function busca(todas){const m=todas?'':norm(ciu.value).split(',')[0].trim();hall=!m?porTam.slice(0,12):porTam.filter(c=>c.q.includes(m)||norm(pais(c.p)).startsWith(m)).sort((a,b)=>(b.q===m)-(a.q===m)||b.q.startsWith(m)-a.q.startsWith(m)||b.h-a.h).slice(0,40);sel=0;pintaOp();abre(true)}
+function pintaOp(){op.textContent='';hall.forEach((c,i)=>{const l=document.createElement('li'),s=document.createElement('small');l.id='op'+i;l.role='option';l.setAttribute('aria-selected',i===sel);l.append(c.n);s.textContent=pais(c.p)+' · '+punto(c);l.append(s);l.onclick=()=>elige(c);op.append(l)});if(!hall.length){const l=document.createElement('li');l.className='no';l.textContent='No está en la lista. Prueba con la ciudad grande más cercana.';op.append(l)}ciu.setAttribute('aria-activedescendant',hall.length?'op'+sel:'')}
+const abre=b=>{op.hidden=!b;ciu.setAttribute('aria-expanded',b)};
+// al cambiar de ciudad se conserva la hora escrita, no el instante
+function elige(c){const l=local();est.c=c;est.z='auto';est.ms=L.aUTC(l,zona(),c.lon);ciu.value=c.n+', '+pais(c.p);abre(false);try{localStorage.setItem('cielo-ciudad',JSON.stringify([c.n,c.p]))}catch(e){}pinta();if(c3)c3.haciaCiudad();if(cN)cN.haciaCiudad()}
+op.onpointerdown=e=>e.preventDefault();// que la lista no quite el foco al campo
+ciu.onclick=()=>{if(op.hidden){ciu.select();busca(true)}};ciu.oninput=()=>busca();ciu.onblur=()=>{abre(false);ciu.value=est.c.n+', '+pais(est.c.p)};
+ciu.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(op.hidden)busca(true);else if(hall.length){sel=(sel+(e.key==='ArrowDown'?1:-1)+hall.length)%hall.length;pintaOp();op.children[sel].scrollIntoView({block:'nearest'})}}else if(e.key==='Enter'&&!op.hidden&&hall[sel]){e.preventDefault();elige(hall[sel])}else if(e.key==='Escape')abre(false)};
+
+
+// ------------------------------------------------ fecha y hora
+const local=()=>est.ms+huso().min*6e4;
+function lee(){const f=$('#fec').value.split('-').map(Number),h=$('#hor').value.split(':').map(Number);if(f.length!==3||!f[0]||h.length<2)return;const d=new Date(0);d.setUTCFullYear(f[0],f[1]-1,f[2]);d.setUTCHours(h[0],h[1]);para();est.ms=L.aUTC(+d,zona(),est.c.lon);pinta()}
+let gira=null,uT=0;// al girar en 3D, los numeros se escriben unas siete veces por segundo
+function ponFecha(){const d=new Date(round(local()/6e4)*6e4),a=document.activeElement;if(a!==$('#fec')||gira)$('#fec').value=String(d.getUTCFullYear()).padStart(4,'0')+'-'+dos(d.getUTCMonth()+1)+'-'+dos(d.getUTCDate());if(a!==$('#hor')||gira)$('#hor').value=dos(d.getUTCHours())+':'+dos(d.getUTCMinutes());return d}
+const zs=$('#zon');zs.add(new Option('','auto'));zs.add(new Option('el Sol de la ciudad','sol'));for(let m=-720;m<=840;m+=30)zs.add(new Option(desf(m),m));
+zs.onchange=()=>{const l=local();est.z=zs.value;est.ms=L.aUTC(l,zona(),est.c.lon);pinta()};
+$('#fec').onchange=$('#hor').onchange=lee;$('#ya').onclick=()=>{para();est.ms=Date.now();fijo=false;pinta()};
+for(const b of document.querySelectorAll('[data-d]'))b.onclick=()=>{para();est.ms+=b.dataset.d*6e4;pinta()};
+// «Mi carta»: la carta natal, los yogas y lo que dicen los textos. Va detrás del principio de pagina.js (ciudades, fecha y hora), que arma.py pone delante.
+const X=LECTURAS,NOM=Object.fromEntries(AST.map(([k,n])=>[k,n])),COL=Object.fromEntries(AST.map(([k,,c])=>[k,c])),COR={sol:'So',luna:'Lu',mercurio:'Me',venus:'Ve',marte:'Ma',jupiter:'Jú',saturno:'Sa',rahu:'Rā',ketu:'Ke'};
+const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k in e?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h.filter(x=>x!=null&&x!==''));return e},ref=r=>el('span',{className:'ref'},r),une=a=>a.length<2?a[0]||'':a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+let norte=true,carta=null;const para=()=>{};
+const EST={exaltado:'en exaltación',moolatrikona:'en su mūlatrikoṇa',propio:'en su signo',amigo:'en signo amigo',neutro:'en signo neutro',enemigo:'en signo enemigo',caido:'en caída'};
+const GRU=[['mahapurusa','Grandes personas (Mahāpuruṣa)'],['raja','Mando y posición (Rāja)'],['riqueza','Riqueza y fortuna (Dhana)'],['casas','Yogas de las casas'],['saber','Saber'],['devocion','Devoción'],['lunar','Yogas de la Luna'],['solar','Yogas del Sol'],['viparita','Señores de las casas difíciles'],['parivartana','Señores que cambian de casa (Parivartana)'],['nabhasa','La figura de la carta (Nābhasa)']];
+const YO=Object.fromEntries(X.yogas.map(y=>[y.id,y]));
+
+function dibujo(c,lon){const W=360,NS='http://www.w3.org/2000/svg',s=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e},g=s('svg',{viewBox:'0 0 360 360',role:'img','aria-label':'Carta natal. Los mismos datos están en la lista de planetas.'});g.append(s('rect',{x:1,y:1,width:358,height:358,rx:6,class:'cf'}));
+ const pone=(x,y,ks,an)=>{const n=ks.length,por=n>4?3:n>2?2:n||1,fi=Math.ceil(n/por);ks.forEach((k,i)=>{const f=floor(i/por),en=min(por,n-f*por),px=x+(i%por-(en-1)/2)*27,py=y+(f-(fi-1)/2)*18+5,t=s('text',{x:px,y:py,class:'cp'},COR[k]+(c.re[k]&&k!=='rahu'&&k!=='ketu'?'←':''));t.append(s('title',{},`${NOM[k]}: ${SIG[c.s[k]]} ${grad(c.g[k])}`));g.append(t)})};
+ if(norte&&c.L!=null){for(const d of['M0 0L360 360','M360 0L0 360','M180 0L360 180L180 360L0 180Z'])g.append(s('path',{d,class:'cl'}));
+  const P=[[180,88,180,160],[90,38,90,76],[38,90,76,94],[92,180,160,184],[38,270,76,274],[90,325,90,292],[180,272,180,208],[270,325,270,292],[322,270,284,274],[268,180,200,184],[322,90,284,94],[270,38,270,76]];
+  P.forEach(([x,y,a,b],i)=>{g.append(s('text',{x:a,y:b,class:'cn'},(c.L+i)%12+1));pone(x,y,c.ocupa(i+1))});g.append(s('text',{x:180,y:34,class:'ca'},'Asc'))}
+ else{const Q=[[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1],[0,0]];for(let i=0;i<12;i++){const[a,b]=Q[i];g.append(s('rect',{x:a*90,y:b*90,width:90,height:90,class:'cl'}));g.append(s('text',{x:a*90+45,y:b*90+17,class:'cn'},SIG[i]));if(c.L===i)g.append(s('text',{x:a*90+45,y:b*90+83,class:'ca'},'Asc'));pone(a*90+45,b*90+46,CARTA.P9.filter(k=>c.s[k]===i))}}
+ return g}
+
+const donde=(c,k)=>`${NOM[k]} en ${SIG[c.s[k]]}`+(c.L!=null?`, casa ${c.casa(k)}`:'');
+function tarjeta(c,y){const o=YO[y.id],h=el('article',{className:'yo'}),tit=y.planeta?`${o.nombre}: ${NOM[y.planeta]}`:y.casas?`${o.nombre}: casas ${y.casas[0]} y ${y.casas[1]}`:o.nombre;h.append(el('h4',{},tit),el('p',{className:'di'},o.es));
+ if(y.contrario)h.append(el('p',{className:'oj'},'Aquí lo forma un maléfico, y el texto dice que entonces resulta al contrario.'));
+ if(y.matiz)for(const k of y.quien)if(X.yogas_planeta[k])h.append(el('p',{},`Por ${NOM[k]}: `,X.yogas_planeta[k].es,' ',ref(X.yogas_planeta[k].ref)));
+ const porque=y.quien.length>=7?'Por cómo se reparten los siete planetas.':'En tu carta: '+une((y.pares?y.pares.map(p=>p.map(k=>NOM[k]).join(' con ')):y.quien.map(k=>donde(c,k))))+'.';
+ h.append(el('p',{className:'po'},porque,el('br'),el('span',{},'Regla: ',o.regla_es)),ref(o.ref));return h}
+const lec=(t,e)=>e?.es?el('p',{},el('b',{},t+': '),e.es,' ',ref(e.ref),e.otro?.es?el('span',{className:'ot'},' Otro texto: ',e.otro.es,' ',ref(e.otro.ref)):null):null;
+
+function pinta(){const jd=CIELO.deFecha(est.ms),lon={},con=!window.Datos?.mio||Datos.mio.sabe_hora;for(const[k]of AST)lon[k]=v(CIELO.lon(k,jd)/D-23.857);const q=L.lagna(est.ms,est.c.lat,est.c.lon);ponFecha();if(document.activeElement!==ciu)ciu.value=est.c.n+', '+pais(est.c.p);
+ const c=carta=CARTA.hace(lon,con?q.asc:null);c.re={};for(const[k]of AST)c.re[k]=CIELO.marcha(k,jd)<0;if(!window.Datos?.mio||document.body.dataset.cielo!=='mio'||!document.body.classList.contains('fijo')){$('#carta').hidden=true;window.__carta=carta=null;for(const i of['dib','lista','yoN','yoL','yoX','luT','plL','caL','peL','peA'])$('#'+i).replaceChildren();return}$('#carta').hidden=false;window.__carta={c,lon,asc:con?q.asc:null};
+ // sin hora: ¿cambia la Luna de nakṣatra o de signo ese día?
+ const nl=ms=>floor(v(CIELO.lon('luna',CIELO.deFecha(ms))/D-23.857)/(40/3)),n0=con?0:nl(est.ms-432e5),n1=con?0:nl(est.ms+432e5),duda=!con&&n0!==n1,sg=(k,ms)=>floor(v(CIELO.lon(k,CIELO.deFecha(ms))/D-23.857)/30),mud=con?[]:AST.filter(([k])=>k!=='ketu'&&sg(k,est.ms-432e5)!==sg(k,est.ms+432e5)).map(([k])=>NOM[k]);
+ $('#dib').replaceChildren(dibujo(c,lon));$('#nor').hidden=$('#sur').hidden=c.L==null;$('#nor').setAttribute('aria-pressed',norte);$('#sur').setAttribute('aria-pressed',!norte);
+ $('#lista').replaceChildren(...(con?[['asc']]:[]).concat(AST).map(([k])=>{const l=k==='asc'?q.asc:lon[k],n=floor(l/(40/3));return el('tr',{},el('td',{},k==='asc'?'Ascendente':NOM[k]+(c.re[k]&&k!=='rahu'&&k!=='ketu'?' ←':'')),el('td',{},SIG[floor(l/30)]+' '+grad(l%30)),el('td',{},NAKS[n].n+' '+(floor(l*.3)%4+1)),el('td',{},k==='asc'?'1':c.L==null?'—':String(c.casa(k))))}));
+ // yogas
+ const G=GRU.map(([g,t])=>[t,c.yogas.filter(y=>YO[y.id]&&YO[y.id].grupo===g)]).filter(x=>x[1].length),n=c.yogas.length;$('#yoN').textContent=`En tu carta se forman ${n} ${n===1?'yoga':'yogas'} de los ${X.yogas.length} que buscamos.`+(con?'':' Sin la hora solo se pueden mirar los que dependen de la Luna y del Sol.')+(mud.length?` Ese día ${mud.length>1?'cambiaron':'cambió'} de signo ${une(mud)}: lo que dependa de ${mud.length>1?'ellos':'ese astro'} puede variar.`:'');
+ $('#yoL').replaceChildren(...G.map(([t,a])=>el('section',{},el('h3',{},t),el('div',{className:'rej'},...a.map(y=>tarjeta(c,y))))));const ya=new Set(c.yogas.map(y=>y.id));$('#yoX').textContent=X.yogas.filter(y=>!ya.has(y.id)&&(con||!y.necesita_hora)&&!(y.id==='kesari'&&ya.has('gajakesari'))).map(y=>y.nombre).join(', ')+'.';
+ // Luna y tithi
+ const nk=c.nak('luna'),T=c.tithi,te=X.tithi.lista.find(t=>t.n===T.clave);$('#luT').replaceChildren(el('article',{className:'yo'},el('h4',{},`Luna en ${NAKS[nk].n}, pada ${c.pada('luna')}`),duda?el('p',{className:'oj'},`Sin la hora no es seguro: ese día la Luna pasó de ${NAKS[n0].n} a ${NAKS[n1].n}.`):null,el('p',{className:'di'},X.luna_nak[nk].es),el('p',{className:'po'},`Deidad: ${NAKS[nk].d}. Regente: ${NAKS[nk].r}.`),ref(X.luna_nak[nk].ref)),
+  el('article',{className:'yo'},el('h4',{},`Tithi: ${te.nombre}`),!con?el('p',{className:'oj'},'Sin la hora, el tithi puede ser el de al lado.'):null,te.es?el('p',{className:'di'},te.es):null,el('p',{className:'po'},`Día lunar ${T.n} de 30, en la quincena ${T.crece?'que crece':'que mengua'}. Deidad: ${te.deidad}. Grupo: ${te.grupo}.`),ref(te.ref)));
+ // planetas
+ const as=con?el('details',{},el('summary',{},el('b',{},'Ascendente'),` en ${SIG[c.L]}`),lec('En este signo',X.ascendente[c.L])):null;
+ $('#plL').replaceChildren(...[as,...AST.map(([k])=>{const e=c.estado(k),nod=k==='rahu'||k==='ketu',i=el('i');i.style.background=COL[k];return el('details',{},el('summary',{},i,el('b',{},NOM[k]),` en ${SIG[c.s[k]]}`+(c.L!=null?`, casa ${c.casa(k)}`:''),el('small',{},[EST[e],c.re[k]&&!nod?'va hacia atrás':'',c.quema(k)?'muy cerca del Sol, en combustión':''].filter(Boolean).join(' · '))),nod?el('p',{className:'no'},`Los libros que leímos no dicen qué da ${NOM[k]} en cada signo.`):lec('En este signo',X.signo[k][c.s[k]]),c.L!=null?lec('En esta casa',X.casa[k][c.casa(k)-1]):null,c.L!=null&&!nod?el('p',{className:'po'},`Rige ${c.rige(k).length>1?'las casas':'la casa'} ${une(c.rige(k).map(String))}.`):null)})].filter(Boolean));
+ // casas
+ $('#casas').hidden=$('#aCa').hidden=c.L==null;if(c.L!=null)$('#caL').replaceChildren(...X.casas_tema.map((t,i)=>{const s=c.senor(i+1),o=c.ocupa(i+1);return el('tr',{},el('td',{className:'d'},String(i+1)),el('td',{},el('b',{},SIG[(c.L+i)%12]),el('br'),t.es),el('td',{},`${NOM[s]}, en la ${c.casa(s)}`),el('td',{},o.length?une(o.map(k=>NOM[k])):'—'))}));
+ // períodos
+ $('#peN').hidden=con;$('#peL').hidden=!con;$('#peA').textContent='';if(con){const hoy=Date.now(),f=ms=>new Date(ms).toLocaleDateString('es',{month:'short',year:'numeric'}),ed=ms=>max(0,floor((ms-est.ms)/(365.2425*864e5)));$('#peL').replaceChildren(...CARTA.dasas(lon.luna,est.ms).filter(d=>ed(d.de)<120).map(d=>{const o=X.dasa.planetas[d.k],a=hoy>=d.de&&hoy<d.hasta,ca=c.casa(d.k),e=c.estado(d.k),b=ca===1||['exaltado','propio','moolatrikona','amigo'].includes(e),m=[6,8,12].includes(ca)||['caido','enemigo'].includes(e),pq=`${NOM[d.k]} está ${e?EST[e]+' y ':''}en la casa ${ca}`;
+  const x=el('details',{className:a?'ah':''},el('summary',{},el('b',{},NOM[d.k]),` ${f(d.de)} – ${f(d.hasta)}`,el('small',{},`${a?'Ahora · ':''}de los ${ed(d.de)} a los ${ed(d.hasta)} años`)),el('p',{},b&&!m?`${pq}: el texto lo da por favorable.`:m&&!b?`${pq}: el texto lo da por difícil.`:b&&m?`${pq}: hay de las dos cosas.`:`${pq}: ni claramente favorable ni difícil.`,' ',ref(X.dasa.general.ref)),m&&!b?null:lec('Si es favorable',o.bueno),b&&!m?null:lec('Si es difícil',o.dificil));x.open=a;if(a)$('#peA').textContent=`Ahora estás en el período de ${NOM[d.k]}, hasta ${f(d.hasta)}.`;return x}))}}
+$('#nor').onclick=()=>{norte=true;pinta()};$('#sur').onclick=()=>{norte=false;pinta()};addEventListener('cielo-datos',()=>pinta());
+$('#fuL').replaceChildren(...Object.entries(X.fuentes).map(([k,f])=>el('li',{},el('b',{},k),`: ${f.titulo}. Traducción de ${f.traductor}, ${f.anio}. `,el('a',{href:f.url},'Ver el libro'))));
+pinta();window.__pag={get est(){return est},C,pon:(n,p,l)=>{const c=C.find(c=>c.n===n&&(!p||c.p===p));if(!c)return null;est.c=c;est.z='auto';if(l!=null)est.ms=L.aUTC(l,c.z,c.lon);pinta();return c}};
+}

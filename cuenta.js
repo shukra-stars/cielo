@@ -1,7 +1,7 @@
 /* Entrar con Google (Supabase) y contar visitas. Sin datos en clave.js no hace nada. La biblioteca de Supabase solo se carga si alguien entra o ya entró. */
 (()=>{const K=window.CIELO_CLAVE||{};const nada={listo:Promise.resolve(null),activo:false};window.Cuenta=nada;if(!K.url||!K.clave)return;
 const ALM='cielo-cuenta',NO='cielo-no-cuenta',lee=(a,k)=>{try{return a().getItem(k)}catch(e){return null}},pon=(a,k,v)=>{try{a().setItem(k,v)}catch(e){}},L=()=>localStorage,S=()=>sessionStorage;
-const pag=document.body.dataset.pagina; // 'inicio', 'niveles' o 'fecha'; las demás no se cuentan
+const pag=document.body.dataset.pagina; // 'inicio', 'carta', 'niveles' o 'fecha'; las demás no se cuentan
 /* 1. Conteo sin nombre */
 if(pag&&!lee(L,NO)){const q=new URLSearchParams(location.search);if(!q.has('code')&&!q.has('error')){let o=q.get('utm_source')||'';if(!o)try{const r=new URL(document.referrer);o=r.host===location.host?'':r.host.replace(/^www\./,'')}catch(e){}
  const nueva=!lee(S,'cielo-vino');pon(S,'cielo-vino','1');let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
