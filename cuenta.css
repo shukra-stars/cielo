@@ -22,3 +22,27 @@
 @media(max-width:860px){.dosc{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){#casas thead{display:none}#casas tr{display:block;border-top:1px solid var(--lin);padding:8px 0}#casas td{display:block;border:0;padding:2px 0;text-align:left}#casas td:nth-child(1)::before{content:"Casa "}#casas td:nth-child(3)::before{content:"Señor: "}#casas td:nth-child(4)::before{content:"Está: "}}
 #mios a.bt{display:grid;place-items:center;height:46px;border-radius:8px;text-decoration:none;margin:0 0 8px}
 #peA{font-weight:600}
+/* ---- portada y navegación (diseño de diciembre) ---- */
+:root{--cta:light-dark(#7A1530,#F2C66D);--ctaT:light-dark(#FFF6F0,#2B0F18);--ctaH:light-dark(#5E0F24,#FFD98C)}
+#ir a{text-decoration:none;border-radius:999px}#ir a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}#ir a[href="carta.html"]{color:var(--ink);font-weight:600;padding:7px 14px;border:1px solid var(--lin)}#ir a[href="carta.html"][aria-current]{background:var(--panel)}#ir a[href="carta.html"]:hover{text-decoration:none;border-color:var(--ac)}
+#invita button,#mios a.bt{background:var(--cta);color:var(--ctaT);font-weight:600}#invita button:hover,#mios a.bt:hover{background:var(--ctaH)}
+#lema,#hoy,#leer{display:none}
+.sin[data-pagina=inicio] #lema{display:block;font-size:18px;line-height:1.55;margin:0 0 28px;max-width:34ch;text-wrap:pretty}
+.sin[data-pagina=inicio] #hoy{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;list-style:none;margin:28px 0 0;padding:0;font-size:15px;line-height:1.35}#hoy i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;border:1px solid currentColor;vertical-align:0}#hoy span{color:var(--sua);margin-left:21px;font-size:14px}
+.sin[data-pagina=inicio] #leer{display:inline-block;margin-top:22px;color:var(--sua);font-size:15px;text-underline-offset:4px}
+.sin[data-pagina=inicio] h1{font-size:clamp(40px,4.6vw,66px);text-wrap:balance;margin-bottom:10px}
+.sin[data-pagina=inicio] #res{font-size:17px;color:var(--ink);margin:0 0 14px}
+.sin[data-pagina=inicio] #invita{background:var(--panel);border-radius:16px;padding:22px 22px 20px;max-width:none}.sin[data-pagina=inicio] #invita h2{font-size:26px;margin:0 0 8px}.sin[data-pagina=inicio] #invita p{font-size:16px;line-height:1.5;margin:0 0 16px}.sin[data-pagina=inicio] #invita button{height:50px;font-size:17px}
+.sin[data-pagina=inicio] #caja{border-radius:22px}
+@media(min-width:941px){.sin[data-pagina=inicio] main{grid-template-columns:minmax(330px,440px) minmax(0,1fr);gap:clamp(28px,3vw,52px);align-items:start;padding-top:16px}
+ .sin[data-pagina=inicio] #izq{display:block;position:sticky;top:16px}.sin[data-pagina=inicio] #ir{margin-bottom:clamp(28px,6vh,64px)}
+ .sin[data-pagina=inicio] #caja{height:clamp(560px,calc(100vh - 32px),940px)}}
+@media(max-width:940px){.sin[data-pagina=inicio] #lema{order:0;margin-bottom:4px}.sin[data-pagina=inicio] #invita{order:2}.sin[data-pagina=inicio] #hoy{order:3;margin-top:4px}.sin[data-pagina=inicio] #leer{order:4;margin-top:0}
+ .sin[data-pagina=inicio] #caja{height:min(64vh,560px);min-height:400px}#ir{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px 16px;margin-right:-16px;padding-right:16px}#ir a{white-space:nowrap}}
+@media(max-width:940px){.sin[data-pagina=inicio] #ay{display:none}.sin[data-pagina=inicio] #lema{font-size:16px;margin-bottom:0}.sin[data-pagina=inicio] #nk{margin-top:4px}}
+#ir{gap:4px 16px}
+/* ---- paleta «noche» (diciembre): azul noche, violeta y dorado. Va en body para ganar a la de cada página ---- */
+body{--bg:light-dark(#F4F5FA,#0B1020);--panel:light-dark(#FFFFFF,#151B2F);--campo:light-dark(#ECEEF5,#1E2640);--lin:light-dark(#D5D9E6,#2C3553);--ink:light-dark(#12172A,#ECEFF8);--sua:light-dark(#555E78,#A3ACC8);--ac:light-dark(#5B47E0,#A495FF);--acT:light-dark(#FFFFFF,#0B1020);--cta:light-dark(#5B47E0,#F2C66D);--ctaT:light-dark(#FFFFFF,#11152A);--ctaH:light-dark(#4936C4,#FFD98C)}
+body #caja{background:#0E1430}
+body #op{box-shadow:0 10px 26px rgba(5,8,20,.35)}
+.sin[data-pagina=inicio] #invita{border:1px solid var(--lin)}
