@@ -4,6 +4,7 @@
 <meta name="description" content="Carta del cielo según la astronomía védica. Escribes una fecha, una hora y una ciudad, y ves una gran rueda con los 12 signos, los 27 nakṣatras, los nueve astros y el ascendente sobre el horizonte de ese lugar. Otra vista muestra las ciudades de hoy sobre el mapa de Jambūdvīpa. También: carta natal sideral, calculadora de nakshatras, jyotisha.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233A1522'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFB02E'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%23E9ECF5' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="cuenta.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#EDA894,#3A1522);--panel:light-dark(#F7CDBE,#522032);--ink:light-dark(#35101A,#FBE6DC);--sua:light-dark(#6E2F38,#E3B0A6);--ac:light-dark(#A3123A,#FF6F86);--acT:light-dark(#FFF6F0,#35101A);--campo:light-dark(#FFF3EC,#6B2C40);--lin:light-dark(#C9705E,#8A4356)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -40,8 +41,8 @@ a{color:inherit}
 @media(max-width:940px){main{grid-template-columns:minmax(0,1fr);gap:16px}#izq{display:contents}#arriba{order:0}#vista{order:1}#tb{order:2}svg{max-height:none}#disco{max-width:none}#caja{height:68vh;min-height:360px}}
 @media(max-width:520px){#tabs button{flex:1 1 40%}#caja{margin:0 -16px;border-radius:0}#gN{bottom:62px}svg{width:calc(100% + 24px);margin:0 -12px}}
 @media(max-width:430px){table,td button{font-size:13px}td,th{padding-right:3px}td i{width:10px;height:10px;margin-right:4px}}
-#ir{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px}#ir a{padding:7px 0;color:var(--sua)}#ir a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
-</style></head><body>
+#ir{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px}#ir a{padding:7px 0;color:var(--sua)}#ir a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
+</style></head><body data-pagina="fecha">
 <main>
  <div id="izq"><div id="arriba"><nav id="ir" aria-label="Páginas"><a href="./">Por niveles y plano</a><a href="fecha.html" aria-current="page">Rueda, mapa y tu ciudad</a></nav><h1>Cielo de una fecha</h1><p id="res" aria-live="polite">Cargando las ciudades…</p>
   <div id="cb"><label for="ciu">Ciudad</label><input id="ciu" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="op" aria-autocomplete="list" placeholder="Escribe el nombre"><ul id="op" role="listbox" aria-label="Ciudades" hidden></ul></div>
@@ -68,6 +69,7 @@ a{color:inherit}
  <div><h3>Las estrellas</h3><p>Están las que se ven a simple vista en una noche bien oscura, unas 5000 en todo el cielo, cada una en su sitio (Bright Star Catalogue, hasta brillo 6). Las de cada nakṣatra siguen a Burgess, que compara los textos con el cielo. No siempre son tantas como cuenta Varāhamihira. Unas están más arriba que otras porque es así en el cielo: Svātī (Arturo) está 31° al norte del camino del Sol y Ārdrā (Betelgeuse), 16° al sur. El Sūrya Siddhānta ya lo dice: con sus medidas, Burgess calcula unos 34° al norte para Svātī y 9° al sur para Ārdrā. De Śatabhiṣaj (cien) y Revatī (treinta y dos) nadie sabe cuáles son: además de la principal, marcamos las que tienen alrededor.</p></div>
  <div><h3>Hasta dónde fiarse</h3><p>La Luna puede fallar 0,03° y los demás hasta 0,25°, comparados con JPL entre los años 100 y 2500. El ascendente avanza un grado cada cuatro minutos, más o menos, así que pide una hora exacta. Signos según Lahiri. Rāhu y Ketu son los cruces medios. Cada signo cuenta como una casa entera, desde el del ascendente.</p></div>
  <div><h3>La hora</h3><p>Se usa la hora oficial de cada ciudad en esa fecha, con sus cambios de verano. En fechas antiguas, cuando aún no había hora oficial de horas redondas, se usa la del Sol de la propia ciudad. Cerca de un límite de huso, compruébala: puedes cambiarla a mano. Ciudades y coordenadas: <a href="https://www.wikidata.org/">Wikidata</a>; husos: <a href="https://www.iana.org/time-zones">IANA</a>.</p></div>
+ <div><h3>Privacidad</h3><p>Esta página cuenta las visitas sin saber quién eres. Solo guarda tu nombre y tu correo si decides entrar con Google, y puedes borrarlos. <a href="privacidad.html">Qué se guarda</a>.</p></div>
 </div></section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="estrellas.js"></script><script src="fondo.js"></script><script src="cielo.js"></script><script src="lugar.js"></script><script src="costas.js"></script><script src="mundo.js"></script><script src="ciudades.js"></script><script src="cielo3d.js"></script><script src="pagina-fecha.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="estrellas.js"></script><script src="fondo.js"></script><script src="cielo.js"></script><script src="lugar.js"></script><script src="costas.js"></script><script src="mundo.js"></script><script src="ciudades.js"></script><script src="cielo3d.js"></script><script src="pagina-fecha.js"></script><script src="clave.js"></script><script src="cuenta.js"></script>
 </body></html>
