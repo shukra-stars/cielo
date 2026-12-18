@@ -66,11 +66,16 @@ function hace(lon,asc){const s={},g={};for(const k of P9){s[k]=Math.floor(mod(lo
   const m=s.sol%3;let asr=0;if(!fig&&P7.every(k=>s[k]%3===m)){asr=1;y(['rajju','musala','nala'][m],P7)}if(!fig&&!dala&&!asr)y([,'gola','yuga','sula','kedara','pasa','damini','vallaki'][new Set(P7.map(k=>s[k])).size],P7)}
  if(kes&&!gaja)y('kesari',['jupiter','luna']);
  const estado=k=>exal(k)?'exaltado':cae(k)?'caido':moola(k)?'moolatrikona':propio(k)?'propio':k==='rahu'||k==='ketu'?'':amigo(k,s[k])?'amigo':enem(k,s[k])?'enemigo':'neutro';
+ // Acuario y Escorpio tienen dos regentes: cuál pesa más (BPHS 46.157-166; el texto lo da para el Chara daśā). Devuelve el elegido, el otro y por qué
+ const dosReg=x=>{const q={10:['saturno','rahu'],7:['marte','ketu']}[x];if(!q)return null;const[a,b]=q,A=s[a],B=s[b],usa=(k,por)=>({k,otro:k===a?b:a,por});if(A===B)return usa(a,'igual');if(A===x)return usa(b,'casa');if(B===x)return usa(a,'casa');
+  const ex=k=>k==='rahu'?s[k]===1:k==='ketu'?s[k]===7:exal(k);if(ex(a)!==ex(b))return usa(ex(a)?a:b,'exaltado');
+  const cu=z=>P9.filter(k=>s[k]===z).length;if(cu(A)!==cu(B))return usa(cu(A)>cu(B)?a:b,'acompanado');
+  if(A%3!==B%3)return usa(A%3>B%3?a:b,'signo');const le=z=>x===10?mod(x-z,12):mod(z-x,12);return usa(le(A)>le(B)?a:b,'lejos')};
  const t=mod(lon.luna-lon.sol,360)/12,n=Math.floor(t)+1;
- return{s,g,L,mira,miraS,junto,navamsa:k=>Math.floor(mod(lon[k],360)/(10/3))%12,casa:k=>L==null?null:casa(k),senor,rige,estado,quema,ben,ocupa:n=>enC(n),yogas:R,tithi:{n,clave:n===30?30:n>15?n-15:n,crece:n<=15,hecho:t%1},// los ocho kārakas, por grados andados en su signo, de más a menos; Rāhu se cuenta desde el final (BPHS 32.1-17)
+ return{s,g,L,dosReg,mira,miraS,junto,navamsa:k=>Math.floor(mod(lon[k],360)/(10/3))%12,casa:k=>L==null?null:casa(k),senor,rige,estado,quema,ben,ocupa:n=>enC(n),yogas:R,tithi:{n,clave:n===30?30:n>15?n-15:n,crece:n<=15,hecho:t%1},// los ocho kārakas, por grados andados en su signo, de más a menos; Rāhu se cuenta desde el final (BPHS 32.1-17)
   karakas:()=>[...P7,'rahu'].map(k=>[k,k==='rahu'?30-g[k]:g[k]]).sort((a,b)=>b[1]-a[1]),
   // ārūḍha de la casa n: tantos signos desde su regente como hay de la casa a él; si cae en la misma casa, la 10.ª; si cae en la 7.ª, la 4.ª (BPHS 29.1-5)
-  aru:(n,reg)=>{const x=mod(L+n-1,12),r=mod(2*s[reg||senor(n)]-x,12);return r===x?mod(x+9,12):r===mod(x+6,12)?mod(x+3,12):r},
+  aru:(n,reg)=>{const x=mod(L+n-1,12),r=mod(2*s[reg||dosReg(x)?.k||senor(n)]-x,12);return r===x?mod(x+9,12):r===mod(x+6,12)?mod(x+3,12):r},
   nak:k=>Math.floor(mod(lon[k],360)/(40/3)),pada:k=>Math.floor(mod(lon[k],360)/(10/3))%4+1}}
 // los nueve períodos desde el nacimiento. Año solar (PD 19.4)
 function dasas(lonLuna,ms){const x=mod(lonLuna,360)/(40/3),n=Math.floor(x),A=365.2425*864e5;let i=n%9,t=ms-(x-n)*DAS[i][1]*A;const r=[];for(let j=0;j<10;j++){const[k,a]=DAS[(i+j)%9];r.push({k,a,de:Math.max(t,ms),a0:t,hasta:t+a*A});t+=a*A}return r}
