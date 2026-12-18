@@ -166,3 +166,16 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
  [data-pagina=carta] main{padding:0 var(--lado) 64px}[data-pagina=carta] #izq{display:block;padding:40px 0 24px}
 }
 @media(max-width:430px){#hoy li{grid-template-columns:18px 5.4rem minmax(0,1fr) auto;font-size:14px}h1{font-size:44px}#ir{gap:20px!important}}
+
+/* lectura unida (18 de diciembre) */
+#unL{max-width:72ch}
+#carta .un{border-top:1px solid var(--lin);padding:24px 0}
+#carta .un h3{font-family:var(--f-tit);font-size:var(--t2);font-weight:600;margin:0 0 12px;padding:0;text-wrap:balance}
+#carta .un p{margin:0 0 12px;line-height:1.6;text-wrap:pretty}
+#carta .un.uno{border-top:0;padding-top:0}
+#carta .un.uno h3{font-size:var(--t3)}
+#carta .un.uno .di{font-size:var(--t1);line-height:1.55}
+#carta details.ant{border-top:0;margin:8px 0 0}
+#carta details.ant summary{font-size:14px;color:var(--sua);padding:8px 0}
+#carta details.ant[open]{padding-bottom:0}
+#carta details.ant p{font-size:15px;color:var(--sua)}
