@@ -127,7 +127,7 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 /* yogas y lecturas: una lista con líneas, el nombre a la izquierda */
 .rej{display:block;border-bottom:1px solid var(--lin)}
 .yo{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);column-gap:40px;padding:24px 0;border-top:1px solid var(--lin)}
-.yo>h4{grid-row:1/span 8}.yo>:not(h4){grid-column:2}#carta .yo p{margin:0 0 8px}#carta .yo .di{font-size:17px;line-height:1.55}
+.yo>h4{grid-row:1/span 16}.yo>:not(h4){grid-column:2}#carta .yo p{margin:0 0 8px}#carta .yo .di{font-size:17px;line-height:1.55}
 .yo .po,.po{font-size:14px;color:var(--sua)}.oj{font-size:14px;color:var(--ac);font-weight:600}.ot{display:block;margin-top:4px}
 #yoN{font-size:var(--t1);line-height:1.45;color:var(--ink)}
 /* planetas y períodos: lista desplegable con líneas */
@@ -142,7 +142,7 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 .ta{overflow-x:auto}#carta table{width:100%}#casas td{white-space:normal;vertical-align:top;padding:12px 16px 12px 0}#casas td:last-child,#casas th:last-child{text-align:left}#carta td{height:auto;padding-top:8px;padding-bottom:8px}
 #casas td b{font-weight:600}#fuL{padding-left:20px}#fuL li{margin-bottom:4px}
 #peA{font-weight:600;font-size:var(--t1);line-height:1.4}
-@media(max-width:1080px){#carta{display:block}#sal{position:sticky;top:0;z-index:5;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:24px;margin:0 calc(-1 * var(--lado)) 24px;padding:0 var(--lado);border:0;border-bottom:1px solid var(--lin);background:var(--bg)}#sal a{padding:14px 0;margin:0;border:0;white-space:nowrap}}
+@media(max-width:1080px){#carta{display:block}#sal{position:sticky;top:0;z-index:5;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:24px;margin:0 calc(-1 * var(--lado)) 24px;padding:0 var(--lado);border:0;border-bottom:1px solid var(--lin);background:var(--bg)}#sal a{flex:none;padding:14px 0;margin:0;border:0;white-space:nowrap}}
 @media(max-width:860px){.dosc{grid-template-columns:minmax(0,1fr)}#dib{max-width:400px}}
 @media(max-width:640px){.yo{display:block}#carta h2{font-size:var(--t4)}#carta h4{margin-bottom:8px}}
 @media(max-width:520px){#casas thead{display:none}#casas tr{display:block;border-top:1px solid var(--lin);padding:12px 0}#casas td{display:block;border:0;padding:2px 0;text-align:left}#casas td:nth-child(1)::before{content:"Casa "}#casas td:nth-child(3)::before{content:"Señor: "}#casas td:nth-child(4)::before{content:"Está: "}}
@@ -151,7 +151,7 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 @media(max-width:940px){
  :root{--barra:56px;--lado:16px}
  #barra{flex-wrap:wrap;height:auto;padding:0 var(--lado);gap:0}#marca{height:56px;display:flex;align-items:center;font-size:26px}
- #ir{order:2;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;gap:24px!important;margin:0 calc(-1 * var(--lado));padding:0 var(--lado);border-top:1px solid var(--lin)}#ir a{padding:12px 0}
+ #ir{order:2;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;gap:24px!important;margin:0 calc(-1 * var(--lado));padding:0 var(--lado);border-top:1px solid var(--lin)}#ir a{flex:none;white-space:nowrap;padding:12px 0}
  #cta{position:absolute;right:var(--lado);top:10px}
  [data-pagina] main{grid-template-columns:minmax(0,1fr);padding:0 var(--lado);gap:16px}
  #izq{display:contents;padding:0;border:0;min-height:0}#arriba{padding-top:24px}
@@ -179,3 +179,12 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 #carta details.ant summary{font-size:14px;color:var(--sua);padding:8px 0}
 #carta details.ant[open]{padding-bottom:0}
 #carta details.ant p{font-size:15px;color:var(--sua)}
+
+/* lectura 2: yogas, aspectos, nakṣatras y antardaśās */
+#carta h4 small{display:block;font-family:var(--f-txt);font-size:14px;font-weight:400;color:var(--sua);margin-top:4px;line-height:1.4}
+#carta .ple p{max-width:72ch;line-height:1.6}
+#carta .asp h4,#carta #peL h4{font-family:var(--f-txt);font-size:15px;font-weight:600;margin:16px 0 8px}
+#carta .asp{margin-bottom:8px}
+#carta .pal{color:var(--ac);font-size:15px}
+#carta details.an summary{font-size:15px;padding:10px 0}
+#carta details.an.aq>summary{color:var(--ac)}

@@ -16,6 +16,7 @@ const G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24
 const bt=el('button',{type:'button'},'Entrar'),cta=el('div',{id:'cta'},bt),dl=el('dialog',{id:'vc'});dl.setAttribute('aria-labelledby','vcT');document.querySelector('#ir').append(cta);document.body.append(dl);
 const nom=()=>{const m=ses?.user?.user_metadata||{};return String(m.full_name||m.name||ses?.user?.email||'').trim()};
 const pinta=()=>{bt.textContent=ses?nom().split(/[\s@]/)[0].slice(0,14)||'Tu cuenta':'Entrar';bt.title=ses?'Tu cuenta':''};
+const panel=()=>{const n=document.querySelector('#ir'),v=n.querySelector('a[href="monitoreo.html"]');if(due&&!v)n.insertBefore(el('a',{href:'monitoreo.html',id:'irM'},'Monitoreo'),cta);else if(!due&&v?.id==='irM')v.remove()};
 const cab=t=>[el('button',{type:'button',className:'x','aria-label':'Cerrar',onclick:()=>dl.close()},'×'),el('h2',{id:'vcT'},t)];
 const priv=()=>el('a',{href:'privacidad.html'},'Privacidad');
 /* Google no deja entrar desde el navegador que llevan dentro Facebook, Instagram, etc.: se avisa y se ofrece copiar el enlace. */
@@ -37,11 +38,11 @@ function mia(){const er=el('p',{className:'er',role:'alert'}),f=el('div',{classN
   dl.replaceChildren(...cab('¿Borrar tu cuenta?'),el('p',{},'Se borran tu nombre, tu correo, los datos que guardaste y tus visitas con nombre. No se puede deshacer.'),er,el('div',{className:'fil'},no,si));no.focus()};
  if(due)f.append(el('a',{className:'bt',href:'monitoreo.html'},'Ver el monitoreo'));f.append(sal,bo);
  dl.replaceChildren(...cab('Tu cuenta'),el('p',{},el('b',{},nom()),el('br'),el('span',{},ses.user.email||'')),er,f,el('p',{className:'ch'},priv()));if(!dl.open)dl.showModal()}
-function fuera(){ses=null;due=false;pinta();dl.close();dispatchEvent(new Event('cielo-cuenta'))}
+function fuera(){ses=null;due=false;panel();pinta();dl.close();dispatchEvent(new Event('cielo-cuenta'))}
 bt.onclick=()=>ses?mia():entrar();dl.onclick=e=>{if(e.target===dl)dl.close()};
 const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1)),err=q.get('error')||h.get('error');
 const listo=(async()=>{if(err){history.replaceState(null,'',location.pathname);entrar(err==='access_denied'?'No llegaste a entrar. Puedes intentarlo otra vez.':'No se pudo entrar. Inténtalo de nuevo.')}
  if(!q.has('code')&&!lee(L,ALM))return null;
  try{const c=await cliente(),{data,error}=await c.auth.getSession();if(q.has('code'))history.replaceState(null,'',location.pathname);ses=data?.session||null;if(q.has('code')&&!ses)entrar('No se pudo entrar. Inténtalo de nuevo.');
-  if(ses){pinta();const r=await c.rpc('cielo_mi_visita');due=r.data===true;if(due)pon(L,NO,'1')}}catch(e){if(q.has('code'))entrar('No se pudo entrar. Inténtalo de nuevo.')}return ses})();
+  if(ses){pinta();const r=await c.rpc('cielo_mi_visita');due=r.data===true;panel();if(due)pon(L,NO,'1')}}catch(e){if(q.has('code'))entrar('No se pudo entrar. Inténtalo de nuevo.')}return ses})();
 window.Cuenta={activo:true,listo,cliente,entrar,get sesion(){return ses},get dueno(){return due}}})();

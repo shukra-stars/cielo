@@ -67,7 +67,9 @@ function hace(lon,asc){const s={},g={};for(const k of P9){s[k]=Math.floor(mod(lo
  if(kes&&!gaja)y('kesari',['jupiter','luna']);
  const estado=k=>exal(k)?'exaltado':cae(k)?'caido':moola(k)?'moolatrikona':propio(k)?'propio':k==='rahu'||k==='ketu'?'':amigo(k,s[k])?'amigo':enem(k,s[k])?'enemigo':'neutro';
  const t=mod(lon.luna-lon.sol,360)/12,n=Math.floor(t)+1;
- return{s,g,L,casa:k=>L==null?null:casa(k),senor,rige,estado,quema,ben,ocupa:n=>enC(n),yogas:R,tithi:{n,clave:n===30?30:n>15?n-15:n,crece:n<=15,hecho:t%1},nak:k=>Math.floor(mod(lon[k],360)/(40/3)),pada:k=>Math.floor(mod(lon[k],360)/(10/3))%4+1}}
+ return{s,g,L,mira,miraS,junto,navamsa:k=>Math.floor(mod(lon[k],360)/(10/3))%12,casa:k=>L==null?null:casa(k),senor,rige,estado,quema,ben,ocupa:n=>enC(n),yogas:R,tithi:{n,clave:n===30?30:n>15?n-15:n,crece:n<=15,hecho:t%1},nak:k=>Math.floor(mod(lon[k],360)/(40/3)),pada:k=>Math.floor(mod(lon[k],360)/(10/3))%4+1}}
 // los nueve períodos desde el nacimiento. Año solar (PD 19.4)
 function dasas(lonLuna,ms){const x=mod(lonLuna,360)/(40/3),n=Math.floor(x),A=365.2425*864e5;let i=n%9,t=ms-(x-n)*DAS[i][1]*A;const r=[];for(let j=0;j<10;j++){const[k,a]=DAS[(i+j)%9];r.push({k,a,de:Math.max(t,ms),a0:t,hasta:t+a*A});t+=a*A}return r}
-return{hace,dasas,P7,P9,SR,DAS}})();
+// los nueve subperíodos (antardaśā) de un período: mismo orden, empezando por el suyo, y cada uno dura a*b/120 años
+function antar(d){const A=365.2425*864e5,i=DAS.findIndex(x=>x[0]===d.k);let t=d.a0;return Array.from({length:9},(_,j)=>{const[k,b]=DAS[(i+j)%9],h=t+d.a*b/120*A,r={k,de:t,hasta:h};t=h;return r})}
+return{hace,dasas,antar,P7,P9,SR,DAS,AMI,ENE}})();
