@@ -67,7 +67,11 @@ function hace(lon,asc){const s={},g={};for(const k of P9){s[k]=Math.floor(mod(lo
  if(kes&&!gaja)y('kesari',['jupiter','luna']);
  const estado=k=>exal(k)?'exaltado':cae(k)?'caido':moola(k)?'moolatrikona':propio(k)?'propio':k==='rahu'||k==='ketu'?'':amigo(k,s[k])?'amigo':enem(k,s[k])?'enemigo':'neutro';
  const t=mod(lon.luna-lon.sol,360)/12,n=Math.floor(t)+1;
- return{s,g,L,mira,miraS,junto,navamsa:k=>Math.floor(mod(lon[k],360)/(10/3))%12,casa:k=>L==null?null:casa(k),senor,rige,estado,quema,ben,ocupa:n=>enC(n),yogas:R,tithi:{n,clave:n===30?30:n>15?n-15:n,crece:n<=15,hecho:t%1},nak:k=>Math.floor(mod(lon[k],360)/(40/3)),pada:k=>Math.floor(mod(lon[k],360)/(10/3))%4+1}}
+ return{s,g,L,mira,miraS,junto,navamsa:k=>Math.floor(mod(lon[k],360)/(10/3))%12,casa:k=>L==null?null:casa(k),senor,rige,estado,quema,ben,ocupa:n=>enC(n),yogas:R,tithi:{n,clave:n===30?30:n>15?n-15:n,crece:n<=15,hecho:t%1},// los ocho kārakas, por grados andados en su signo, de más a menos; Rāhu se cuenta desde el final (BPHS 32.1-17)
+  karakas:()=>[...P7,'rahu'].map(k=>[k,k==='rahu'?30-g[k]:g[k]]).sort((a,b)=>b[1]-a[1]),
+  // ārūḍha de la casa n: tantos signos desde su regente como hay de la casa a él; si cae en la misma casa, la 10.ª; si cae en la 7.ª, la 4.ª (BPHS 29.1-5)
+  aru:(n,reg)=>{const x=mod(L+n-1,12),r=mod(2*s[reg||senor(n)]-x,12);return r===x?mod(x+9,12):r===mod(x+6,12)?mod(x+3,12):r},
+  nak:k=>Math.floor(mod(lon[k],360)/(40/3)),pada:k=>Math.floor(mod(lon[k],360)/(10/3))%4+1}}
 // los nueve períodos desde el nacimiento. Año solar (PD 19.4)
 function dasas(lonLuna,ms){const x=mod(lonLuna,360)/(40/3),n=Math.floor(x),A=365.2425*864e5;let i=n%9,t=ms-(x-n)*DAS[i][1]*A;const r=[];for(let j=0;j<10;j++){const[k,a]=DAS[(i+j)%9];r.push({k,a,de:Math.max(t,ms),a0:t,hasta:t+a*A});t+=a*A}return r}
 // los nueve subperíodos (antardaśā) de un período: mismo orden, empezando por el suyo, y cada uno dura a*b/120 años
