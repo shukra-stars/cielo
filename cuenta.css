@@ -122,7 +122,7 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 .ref{font-size:var(--t-1);color:var(--sua);font-variant-numeric:lining-nums}
 .dosc{display:grid;grid-template-columns:360px minmax(0,1fr);gap:40px;align-items:start}#dib svg{display:block;width:100%;height:auto}
 #natal .fila{display:flex;gap:0;margin-top:12px;padding:3px;border:1px solid var(--lin);border-radius:calc(var(--r1) + 3px)}#natal .fila>*{flex:1 1 0;height:36px;border:0}
-#dib .cf{fill:var(--panel)}#dib .cl{fill:none;stroke:var(--lin);stroke-width:1.5}#dib .cp,#dib .cn,#dib .ca{text-anchor:middle;font-family:var(--f-txt);fill:var(--ink)}#dib .cp{font-size:15px;font-weight:600}#dib .cn{font-size:12px;fill:var(--sua)}#dib .ca{font-size:13px;font-weight:600;fill:var(--ac)}
+#dib .cf{fill:var(--panel)}#dib .cl{fill:none;stroke:var(--lin);stroke-width:1.5}#dib .cp,#dib .cn,#dib .ca{text-anchor:middle;font-family:var(--f-txt);fill:var(--ink)}#dib .cp{font-size:15px;font-weight:600}#dib .cn{font-size:12px;fill:var(--sua)}#dib .ca{font-size:13px;font-weight:600;fill:var(--ac)}#dib .cs{text-anchor:middle;font-family:var(--f-txt);font-size:12px;font-weight:600;fill:var(--ink)}#dib .ck{font-size:11px;font-weight:400;fill:var(--sua)}#siL h4{margin:24px 0 8px}#siL table{width:100%;border-collapse:collapse}#siL td{padding:8px 12px 8px 0;vertical-align:top;border-top:1px solid var(--lin)}#siL td:first-child{width:52px}#siL td:last-child{width:34%;padding-right:0}
 #natal .no{font-size:14px;color:var(--sua);margin-top:12px}
 /* yogas y lecturas: una lista con líneas, el nombre a la izquierda */
 .rej{display:block;border-bottom:1px solid var(--lin)}
