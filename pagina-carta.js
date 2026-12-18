@@ -29,7 +29,7 @@ const abre=b=>{op.hidden=!b;ciu.setAttribute('aria-expanded',b)};
 // al cambiar de ciudad se conserva la hora escrita, no el instante
 function elige(c){const l=local();est.c=c;est.z='auto';est.ms=L.aUTC(l,zona(),c.lon);ciu.value=c.n+', '+pais(c.p);abre(false);try{localStorage.setItem('cielo-ciudad',JSON.stringify([c.n,c.p]))}catch(e){}pinta();if(c3)c3.haciaCiudad();if(cN)cN.haciaCiudad()}
 op.onpointerdown=e=>e.preventDefault();// que la lista no quite el foco al campo
-ciu.onclick=()=>{if(op.hidden){ciu.select();busca(true)}};ciu.oninput=()=>busca();ciu.onblur=()=>{abre(false);ciu.value=est.c.n+', '+pais(est.c.p)};
+ciu.onclick=()=>{if(op.hidden){ciu.select();busca(true)}};ciu.oninput=()=>busca();ciu.onblur=()=>{const m=norm(ciu.value).split(',')[0].trim(),ya=ciu.value===est.c.n+', '+pais(est.c.p);let no=document.getElementById('ciuNo');if(!no){no=document.createElement('p');no.id='ciuNo';no.className='er';no.setAttribute('role','alert');ciu.parentNode.append(no)}no.textContent='';if(m&&!ya){busca();const b=hall.find(c=>c.q===m)||hall.find(c=>c.q.startsWith(m));if(b){elige(b);return}no.textContent=`No encontramos «${ciu.value.trim()}». Escríbela otra vez y elígela de la lista; si no sale, pon la ciudad grande más cercana.`}abre(false);ciu.value=est.c.n+', '+pais(est.c.p)};
 ciu.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(op.hidden)busca(true);else if(hall.length){sel=(sel+(e.key==='ArrowDown'?1:-1)+hall.length)%hall.length;pintaOp();op.children[sel].scrollIntoView({block:'nearest'})}}else if(e.key==='Enter'&&!op.hidden&&hall[sel]){e.preventDefault();elige(hall[sel])}else if(e.key==='Escape')abre(false)};
 
 

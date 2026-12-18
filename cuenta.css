@@ -51,7 +51,7 @@ td button{height:auto;padding:0;border:0;background:none;font-size:inherit;text-
 #izq{padding:40px var(--lado) 64px;border-right:1px solid var(--lin);min-height:calc(100vh - var(--barra))}
 #res{margin:16px 0 24px;color:var(--sua);font-size:17px;line-height:1.5}
 #caja,body #caja{border-radius:0;background:var(--escena);height:calc(100vh - var(--barra) - 1px);max-height:none;min-height:520px}
-#tabs{display:flex;gap:0;margin:0;padding:12px var(--lado);border-bottom:1px solid var(--lin)}#tabs button{border-radius:0;margin-left:-1px}#tabs button:first-child{border-radius:var(--r1) 0 0 var(--r1);margin:0}#tabs button:last-child{border-radius:0 var(--r1) var(--r1) 0}
+#tabs{display:flex;gap:0;margin:0;padding:12px var(--lado);border-bottom:1px solid var(--lin)}#tabs button{border-radius:0;margin-left:-1px}#tabs button:first-child{border-radius:var(--r1) 0 0 var(--r1);margin:0}#tabs button:nth-last-child(1 of :not([hidden])){border-radius:0 var(--r1) var(--r1) 0}
 #tabs:not([hidden])~#caja,#tabs:not([hidden])~figure #caja{height:calc(100vh - var(--barra) - 66px)}
 #vista>#ay,#vista>.pie,#vista>#no3,#mapa .pie{padding:0 var(--lado);max-width:calc(68ch + 2 * var(--lado));margin-left:0}
 #ay{margin-top:16px!important;font-size:14px}#vista>.pie h2{font-size:var(--t2);margin:24px 0 8px}#vista>.pie:last-child{padding-bottom:40px}.fte{font-size:14px}
