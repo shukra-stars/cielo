@@ -72,8 +72,8 @@ function hace(lon,asc){const s={},g={};for(const k of P9){s[k]=Math.floor(mod(lo
   const cu=z=>P9.filter(k=>s[k]===z).length;if(cu(A)!==cu(B))return usa(cu(A)>cu(B)?a:b,'acompanado');
   if(A%3!==B%3)return usa(A%3>B%3?a:b,'signo');const le=z=>x===10?mod(x-z,12):mod(z-x,12);return usa(le(A)>le(B)?a:b,'lejos')};
  const t=mod(lon.luna-lon.sol,360)/12,n=Math.floor(t)+1;
- return{s,g,L,dosReg,mira,miraS,junto,navamsa:k=>Math.floor(mod(lon[k],360)/(10/3))%12,casa:k=>L==null?null:casa(k),senor,rige,estado,quema,ben,ocupa:n=>enC(n),yogas:R,tithi:{n,clave:n===30?30:n>15?n-15:n,crece:n<=15,hecho:t%1},// los ocho kārakas, por grados andados en su signo, de más a menos; Rāhu se cuenta desde el final (BPHS 32.1-17)
-  karakas:()=>[...P7,'rahu'].map(k=>[k,k==='rahu'?30-g[k]:g[k]]).sort((a,b)=>b[1]-a[1]),
+ return{s,g,L,dosReg,mira,miraS,junto,navamsa:k=>Math.floor(mod(lon[k],360)/(10/3))%12,casa:k=>L==null?null:casa(k),senor,rige,estado,quema,ben,ocupa:n=>enC(n),yogas:R,tithi:{n,clave:n===30?30:n>15?n-15:n,crece:n<=15,hecho:t%1},// los siete kārakas, por grados andados en su signo, de más a menos; sin los nodos (BPHS 32.1-17 da también la cuenta de ocho, con Rāhu)
+  karakas:()=>P7.map(k=>[k,g[k]]).sort((a,b)=>b[1]-a[1]),
   // ārūḍha de la casa n: tantos signos desde su regente como hay de la casa a él; si cae en la misma casa, la 10.ª; si cae en la 7.ª, la 4.ª (BPHS 29.1-5)
   aru:(n,reg)=>{const x=mod(L+n-1,12),r=mod(2*s[reg||dosReg(x)?.k||senor(n)]-x,12);return r===x?mod(x+9,12):r===mod(x+6,12)?mod(x+3,12):r},
   nak:k=>Math.floor(mod(lon[k],360)/(40/3)),pada:k=>Math.floor(mod(lon[k],360)/(10/3))%4+1}}
