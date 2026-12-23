@@ -188,3 +188,17 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 #carta .pal{color:var(--ac);font-size:15px}
 #carta details.an summary{font-size:15px;padding:10px 0}
 #carta details.an.aq>summary{color:var(--ac)}
+
+/* el cuerpo según el jyotiṣa (23 de diciembre) */
+#carta .cu-av{margin:16px 0 32px!important;max-width:none}
+#cuD svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+#cuD .cu-f{fill:var(--escena)}#cuD .cu-e{fill:#fff}#cuD .cu-r{fill:none;stroke:#B9B4F0;stroke-width:.7;opacity:.28}#cuD .cu-b{fill:#7F7BE6;opacity:.75}#cuD .cu-o{fill:none;stroke:#D9D3FF;stroke-width:2.4;opacity:.85}
+#cuD .cu-k{stroke:#fff;stroke-width:1.1}#cuD text{font-family:var(--f-txt)}#cuD .cu-n{font-size:15px;fill:var(--escTx);opacity:.75}#cuD .cu-n.on{font-weight:600;opacity:1}#cuD .cu-s{font-size:13px;fill:oklch(.78 .03 268)}#cuD .cu-a{font-size:14px;font-weight:600;fill:oklch(.84 .12 72)}
+#cuD .cu-l{fill:none;stroke:#C9C5F5;stroke-width:.8;opacity:.28}#cuD .cu-l.on{opacity:.75}#cuD .cu-p{fill:#fff}
+#dib .cg{font-family:var(--f-txt);fill:var(--sua)}#cuL td small{display:block;color:var(--sua);font-size:14px;margin-top:2px}#cuL td b{font-weight:600}
+#cuerpo .dosc{grid-template-columns:480px minmax(0,1fr)}@media(max-width:1200px){#cuerpo .dosc{grid-template-columns:minmax(0,1fr)}#cuD{max-width:520px}}
+#cuerpo .fila{display:flex;margin:12px 0;padding:3px;border:1px solid var(--lin);border-radius:calc(var(--r1) + 3px)}#cuerpo .fila[hidden]{display:none}#cuerpo .fila>*{flex:1 1 0;height:auto;min-height:36px;padding:6px 8px;line-height:1.2;border:0}
+#carta .cu-z{border-top:1px solid var(--lin);padding:16px 0 8px}#carta .cu-z:first-child{border-top:0;padding-top:0}#carta .cu-z h4,#cuL h4{margin:0 0 8px}#cuL h4{margin-top:24px!important}#carta .cu-z p{margin:0 0 6px}
+#cuL{margin:32px 0 16px}#cuL .hu{display:grid;gap:8px;max-width:30rem;margin-bottom:8px}#cuL .hu>div{display:grid;grid-template-columns:4rem 1fr 2.5rem;gap:12px;align-items:center}
+#cuL .hb{height:10px;border-radius:5px;background:var(--panel);overflow:hidden}#cuL .hb>span{display:block;height:100%;background:var(--ac);border-radius:5px}#cuL td{white-space:normal;text-align:left;vertical-align:top;padding-right:16px}
+#cuL .ref{white-space:normal}#carta #cuL table{width:calc(100% - 20px);margin-bottom:12px}#carta #cuL .ant table{width:100%}
