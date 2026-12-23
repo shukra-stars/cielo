@@ -202,3 +202,27 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 #cuL{margin:32px 0 16px}#cuL .hu{display:grid;gap:8px;max-width:30rem;margin-bottom:8px}#cuL .hu>div{display:grid;grid-template-columns:4rem 1fr 2.5rem;gap:12px;align-items:center}
 #cuL .hb{height:10px;border-radius:5px;background:var(--panel);overflow:hidden}#cuL .hb>span{display:block;height:100%;background:var(--ac);border-radius:5px}#cuL td{white-space:normal;text-align:left;vertical-align:top;padding-right:16px}
 #cuL .ref{white-space:normal}#carta #cuL table{width:calc(100% - 20px);margin-bottom:12px}#carta #cuL .ant table{width:100%}
+
+/* compatibilidad de pareja (23 de diciembre) */
+#sal{grid-row:1/span 30}
+#pjF{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;max-width:720px;margin:0 0 40px;padding:24px;border:1px solid var(--lin);border-radius:var(--r2)}
+#carta section:has(#pjF) .avi{margin-bottom:24px!important}
+#pjF input:not([type=checkbox]){width:100%}#pjF>.nose,#pjF>.er,#pjF>.pj-b,#pjF>.po{grid-column:1/-1;margin:0}
+#pjF .er{color:light-dark(oklch(.5 .18 28),oklch(.78 .13 35));font-weight:600}#pjF .er:empty{display:none}
+.pj-ci{position:relative}#pjO{position:absolute;z-index:6;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--campo);border:1px solid var(--lin);border-radius:var(--r2);box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}#pjO[hidden]{display:none}
+#pjO li{padding:10px 12px;border-radius:var(--r1);cursor:pointer}#pjO li[aria-selected=true],#pjO li:hover{background:var(--panel)}
+.pj-b{display:flex;flex-wrap:wrap;gap:12px}.pj-b .bt{padding:0 32px}.pj-b button{height:48px}.pj-b button[hidden]{display:none}
+#pjR{scroll-margin-top:64px}
+.pj-u{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:start;margin:0 0 40px}
+#carta .pj-u h3{font-family:var(--f-tit);font-size:var(--t3);margin:0 0 12px;padding:0}#carta .pj-u h4{margin:24px 0 8px}.pj-u ul{margin:0;padding:0;list-style:none}.pj-u li{padding:8px 0;border-top:1px solid var(--lin);line-height:1.5}
+#pjD svg{display:block;width:100%;height:auto;max-width:480px;margin:0 auto 12px}
+.pj-f{fill:var(--escena)}.pj-l{fill:none;stroke:#C9C5F5;stroke-width:1;opacity:.3}#pjD text{font-family:var(--f-txt);text-anchor:middle;dominant-baseline:central}.pj-s{font-size:12px;fill:oklch(.8 .03 268)}
+.pj-p{font-size:16px;font-weight:600}.pj-p.pj1{fill:oklch(.84 .13 72)}.pj-p.pj2{fill:oklch(.85 .1 200)}.pj-p.as{text-decoration:underline}
+.pj-k{display:inline-block;margin:0 6px 0 2px;width:12px;height:12px;border-radius:50%;vertical-align:-1px;border:1px solid color-mix(in oklch,var(--ink) 40%,transparent)}.pj-k.pj1{background:oklch(.84 .13 72)}.pj-k.pj2{background:oklch(.85 .1 200)}
+.pj-r{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--lin)}#carta .pj-r p{margin:0 0 8px}#carta .pj-r h4{font-size:var(--t1);margin:0 0 8px}
+.chi{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid currentColor}
+.chi.f{color:light-dark(oklch(.45 .11 155),oklch(.82 .13 155))}.chi.m{color:var(--sua)}.chi.c{color:var(--ac)}
+.pj-t{color:var(--sua)}.pj-t b{color:var(--ink)}
+.pj-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}#carta .pj-c h4{margin:8px 0 12px}
+@media(max-width:1080px){.pj-u{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#pjF{grid-template-columns:minmax(0,1fr);padding:16px}.pj-r,.pj-2{grid-template-columns:minmax(0,1fr)}.pj-b>*{width:100%}}
