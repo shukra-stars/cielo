@@ -23,7 +23,7 @@ p{text-wrap:pretty}a{color:inherit;text-decoration-color:color-mix(in oklch,curr
 #ir a{position:relative;padding:20px 0;color:var(--sua);font-size:15px;text-decoration:none;white-space:nowrap;border-radius:0}
 #ir a:hover{color:var(--ink)}
 #ir a[aria-current]{color:var(--ink);font-weight:400}#ir a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ac)}
-#cta{margin-left:auto}#cta button{height:36px;padding:0 16px;font-size:15px}
+#cta{margin-left:auto;display:flex;align-items:center;gap:20px}#ir #don{display:flex;align-items:center;gap:6px;min-height:40px;padding:0}#don svg{color:oklch(.66 .19 18);flex:none;width:16px;height:16px;margin:0}#cta button{height:36px;padding:0 16px;font-size:15px}
 
 /* ---- controles ---- */
 input,select,button{font-family:var(--f-txt);font-size:var(--t0);color:var(--ink)}
