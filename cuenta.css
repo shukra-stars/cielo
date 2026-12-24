@@ -270,3 +270,4 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 .ay-s .chi{margin:0 4px}.ay-r:not(:empty){padding-top:16px;border-top:1px solid var(--lin)}
 #carta .ay-e{border-top:1px solid var(--lin);padding:4px 0}#carta .ay-e h4{margin:12px 0 8px}#carta .ay-e.ah{background:var(--panel);border-radius:var(--r2);border-top-color:transparent;padding:4px 16px}
 @media(max-width:640px){#ayurveda dl>div{grid-template-columns:minmax(0,1fr)}}
+#ayurveda .ay-p{border-top:1px solid var(--lin);padding-top:12px}#ayurveda .ay-p small{color:var(--sua);font-size:.9em;line-height:1.5}
