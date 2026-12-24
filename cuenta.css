@@ -256,3 +256,17 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 @media(max-width:640px){#moT dl>div{grid-template-columns:minmax(0,1fr)}#moL .mo-b>div{grid-template-columns:minmax(0,9rem) minmax(0,1fr) 2rem}}
 #laL ul{margin:0 0 16px;padding-left:20px}#laL li{margin-bottom:6px}
 #carta #laL h4{margin:28px 0 12px}
+
+/* tu constitución y el āyurveda (24 de diciembre) */
+#ayL{margin:32px 0 16px}#ayL .hu{display:grid;gap:8px;max-width:30rem;margin-bottom:8px}#ayL .hu>div{display:grid;grid-template-columns:4rem 1fr 2.5rem;gap:12px;align-items:center}
+#ayL .hb{height:10px;border-radius:5px;background:var(--panel);overflow:hidden}#ayL .hb>span{display:block;height:100%;background:var(--ac);border-radius:5px}
+#carta #ayurveda h4{margin:28px 0 12px}#ayurveda ul{margin:0 0 16px;padding-left:20px}#ayurveda li{margin-bottom:6px;max-width:72ch;line-height:1.6}#ayurveda .ref{white-space:normal}
+#ayurveda dl{margin:0 0 16px}#ayurveda dl>div{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--lin);line-height:1.5}#ayurveda dt{color:var(--sua)}#ayurveda dd{margin:0;max-width:64ch}
+#carta #ayurveda table{width:100%;margin-bottom:12px}#ayurveda td{white-space:normal;text-align:left;vertical-align:top;padding-right:16px}
+#ayurveda .fila{display:flex;max-width:30rem;margin:12px 0;padding:3px;border:1px solid var(--lin);border-radius:calc(var(--r1) + 3px)}#ayurveda .fila>*{flex:1 1 0;height:44px;border:0}
+#carta #ayurveda h3{margin:48px 0 8px}
+.ay-q{border:0;border-top:1px solid var(--lin);margin:0;padding:12px 0;min-width:0}.ay-q legend{float:left;width:100%;padding:0;margin:0 0 6px;font-weight:600}.ay-q label{clear:both;display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.ay-q input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ac)}
+@media(min-width:900px){.ay-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}.ay-q legend{grid-column:1/-1}.ay-q label{clear:none}}
+.ay-s .chi{margin:0 4px}.ay-r:not(:empty){padding-top:16px;border-top:1px solid var(--lin)}
+#carta .ay-e{border-top:1px solid var(--lin);padding:4px 0}#carta .ay-e h4{margin:12px 0 8px}#carta .ay-e.ah{background:var(--panel);border-radius:var(--r2);border-top-color:transparent;padding:4px 16px}
+@media(max-width:640px){#ayurveda dl>div{grid-template-columns:minmax(0,1fr)}}
