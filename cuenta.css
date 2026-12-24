@@ -271,3 +271,6 @@ body #op{box-shadow:0 12px 32px oklch(.1 .02 268 / .3)}
 #carta .ay-e{border-top:1px solid var(--lin);padding:4px 0}#carta .ay-e h4{margin:12px 0 8px}#carta .ay-e.ah{background:var(--panel);border-radius:var(--r2);border-top-color:transparent;padding:4px 16px}
 @media(max-width:640px){#ayurveda dl>div{grid-template-columns:minmax(0,1fr)}}
 #ayurveda .ay-p{border-top:1px solid var(--lin);padding-top:12px}#ayurveda .ay-p small{color:var(--sua);font-size:.9em;line-height:1.5}
+/* gemas */
+#carta #gemas h4{margin:28px 0 12px}#gemas ul{margin:0 0 12px;padding-left:20px}#gemas li{margin-bottom:6px;max-width:72ch;line-height:1.6}#gemas .ref{white-space:normal}#gemas .ay-p{border-top:1px solid var(--lin);padding-top:12px}#gemas .chi{margin:0 4px}
+.ge-p,.ge-f{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}.ge-p{grid-template-columns:72px minmax(0,1fr);gap:20px}.ge-d{width:100%;height:auto;margin-top:4px}@media(max-width:640px){.ge-p{grid-template-columns:44px minmax(0,1fr);gap:14px}.ge-f{grid-template-columns:28px minmax(0,1fr);gap:12px}}
