@@ -1,0 +1,57 @@
+/* Portada: la energía de hoy (día de la semana, estrella de la Luna y día lunar) y las horas de los planetas, para la ciudad de quien mira.
+   Fuentes: Bṛhat Saṁhitā 97.6–11, 98.1–3 y 103.61–63; horas iguales de amanecer a amanecer, BPHS (Santhanam, nota a Horā Bala). */
+(()=>{const $=s=>document.querySelector(s);if(!$('#energia')||!window.CIELO||!window.LUGAR||!window.NAKS||!window.__pag)return;const L=LUGAR,C=__pag.C,{floor,round,abs,PI}=Math,v=x=>((x%360)+360)%360;
+const P={sol:['Sol','#FF9A3D','domingo'],luna:['Luna','#DCE3F5','lunes'],marte:['Marte','#F2503F','martes'],mercurio:['Mercurio','#4FC97F','miércoles'],jupiter:['Júpiter','#FFCF3F','jueves'],venus:['Venus','#FF8FC0','viernes'],saturno:['Saturno','#6C86FF','sábado']},SEM=Object.keys(P),ORD=['sol','venus','mercurio','luna','saturno','jupiter','marte'];
+// lo que el libro da al día de cada astro: [lema, texto, qué quieres hacer]
+const DIA={sol:['Dar la cara','Trámites con quien manda, remedios y salud, madera, metales y todo lo que se hace con fuego.','Hablar con quien manda'],
+luna:['Nutrir y refrescar','Comida, agua, leche y dulces, plantas y riego, joyas y perlas, y lo que gusta a la gente.','Cocinar y cuidar'],
+marte:['Hacer con fuerza','Fuego, metales, herramientas y trabajos que piden valor. Cuida el enojo.','Obras y esfuerzo'],
+mercurio:['Aprender y comunicar','Estudio, escritura, artes, teatro, acuerdos, ventas, mensajes y práctica de yoga.','Estudiar o vender'],
+jupiter:['Crecer con sentido','Asuntos de dinero, médicos y plantas, ceremonias, estudio, ayudar a otros y decir la verdad.','Dinero y consejo'],
+venus:['Disfrutar y embellecer','Ropa y pintura, flores y perfumes, romance, risas, lugares bonitos, vehículos y comercio.','Amor y belleza'],
+saturno:['Paciencia y orden','Hierro, cosas viejas o rotas, gente mayor, trabajos humildes y tareas que nadie quiere hacer.','Ordenar lo viejo']};
+// clases de nakṣatras: [nombre, lema, texto, cuáles]
+const CLA=[['Estrella fija','Lo que quieres que dure','Plantar y sembrar, poner cimientos, empezar una obra buena o un compromiso largo.',[3,11,20,25]],
+['Estrella aguda','Cortar lo que ya no va','El libro la guarda para asuntos duros. Hoy: poner un límite, cerrar un tema o decir algo difícil con calma.',[5,8,17,18]],
+['Estrella intensa','Limpiar a fondo','El libro la guarda para derribar y vencer. Hoy: soltar un mal hábito, vaciar y desmontar. Mejor sin discusiones.',[1,9,10,19,24]],
+['Estrella ligera','Moverse y aprender','Comercio, estudio, adornos, artes y oficios, remedios y viajes.',[0,7,12]],
+['Estrella suave','Acercarse a la gente','Hacer amistades, amor, ropa y adornos, celebraciones y canto.',[4,13,16,26]],
+['Estrella mixta','Un poco de todo','Mezcla lo suave y lo agudo, y da resultados mezclados. Bien para lo de cada día.',[2,15]],
+['Estrella móvil','Lo que va a cambiar','Cosas pasajeras: mudanzas, salidas, pruebas y arreglos que no son para siempre.',[6,14,21,22,23]]];
+const GRU=[['Nandā','la alegría'],['Bhadrā','lo favorable'],['Vijayā','la victoria'],['Riktā','lo vacío'],['Pūrṇā','lo completo']];
+// los quince días lunares y la Luna nueva: [nombre, regente, para qué]
+const TIT=[['Pratipadā','Brahmā','Ceremonias y comienzos con sentido.'],['Dvitīyā','Vidhātṛ','Poner bases: una casa, un plan, un acuerdo.'],['Tṛtīyā','Viṣṇu','Un corte de pelo y el cuidado personal.'],['Caturthī','Yama','No es buen día para estrenar. Sirve para enfrentar un obstáculo.'],['Pañcamī','la Luna','Tónicos y cuidados para recuperar fuerzas.'],['Ṣaṣṭhī','Kārttikeya','Hacer amistades y asumir un cargo.'],['Saptamī','Indra','Viajes y vehículos.'],['Aṣṭamī','los Vasus','Reforzar y proteger lo tuyo.'],['Navamī','las serpientes','No es buen día para estrenar. Sirve para terminar algo que hace daño.'],['Daśamī','Dharma','Buenas obras y agradecer a quien enseña.'],['Ekādaśī','Rudra','Sirve para casi todo: lo firme, lo pasajero y lo suave.'],['Dvādaśī','el Sol','Encender un fuego sagrado, o una vela con intención.'],['Trayodaśī','Kāma, el amor','Amistad, amor y placeres.'],['Caturdaśī','Kali','No es buen día para estrenar. Pide cuidado y poco ruido.'],['Pūrṇimā, Luna llena','todos los dioses','Cerrar un ciclo y agradecer.'],['Amāvasyā, Luna nueva','los antepasados','Recordar a los que ya no están, y descansar.']];
+const el=(t,o,...h)=>{const e=document.createElement(t);for(const k in o)k==='k'?e.style.setProperty('--k',o[k]):k in e?e[k]=o[k]:e.setAttribute(k,o[k]);e.append(...h.filter(x=>x!=null));return e},orb=k=>el('i',{className:'orb',k:P[k][1]});
+const lo=(k,t)=>CIELO.lon(k,CIELO.deFecha(t))*180/PI,elo=t=>v(lo('luna',t)-lo('sol',t)),lun=t=>v(lo('luna',t)-23.857);
+// cuándo llega un ángulo que crece a un valor (b), a partir de t
+const llega=(f,b,t)=>{const d=x=>v(b-f(x)+180)-180;let a=t,z=t+36e5;while(d(z)>0&&z<t+3*864e5)a=z,z+=36e5;while(z-a>2e4){const m=(a+z)/2;d(m)>0?a=m:z=m}return z};
+// el último amanecer antes de t (borde de arriba del Sol, con la refracción), o null si no sale
+function amanece(t,c){const h=x=>L.altura(L.encima('sol',x),c.lat,c.lon)+.833,Q=6e5;for(let x=t;x>t-936e5;x-=Q)if(h(x)>=0&&h(x-Q)<0){let a=x-Q,b=x;while(b-a>500){const m=(a+b)/2;h(m)>=0?b=m:a=m}return b}return null}
+const loc=(t,c)=>new Date(t+L.huso(c.z,c.lon,t).min*6e4),hm=(t,c)=>{const d=loc(t+3e4,c);return d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+const cuando=(t,c,ya)=>{const n=round((Date.UTC(...(d=>[d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()])(loc(t,c)))-Date.UTC(...(d=>[d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()])(loc(ya,c))))/864e5);const h=hm(t,c);return(n===0?'hoy':n===1?'mañana':'pasado mañana')+(h.startsWith('1:')?' a la ':' a las ')+h};
+function calcula(ya,c){const e=elo(ya),i=floor(e/12),l=lun(ya),n=floor(l*.075),am=amanece(ya,c),sg=am&&amanece(am+25.5*36e5,c),r={e,i,n,z:floor(l/30),tH:llega(elo,(i+1)*12%360,ya),nH:llega(lun,(n+1)*40/3%360,ya),am:null,h:null};
+ if(am&&sg>am+22*36e5){r.am=am;r.dia=SEM[loc(am,c).getUTCDay()];const p=(sg-am)/24,o=ORD.indexOf(r.dia);r.h=Array.from({length:24},(_,j)=>({k:ORD[(o+j)%7],de:am+j*p,a:am+(j+1)*p}))}else r.dia=SEM[loc(ya,c).getUTCDay()];return r}
+// la Luna de hoy, vista desde el hemisferio de la ciudad
+function luna(e,sur){const f=Math.cos(e*PI/180),cr=e<180,x=abs(f)*46,d=`M50 4A46 46 0 0 ${cr?1:0} 50 96A${x.toFixed(1)} 46 0 0 ${(cr?f>0:f<0)?0:1} 50 4Z`,g=el('div',{className:'en-l'});g.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="os"/><g${sur?' transform="rotate(180 50 50)"':''}><path d="${d}" class="lu"/><g class="ma"><circle cx="38" cy="36" r="9"/><circle cx="60" cy="58" r="12"/><circle cx="58" cy="28" r="5"/><circle cx="34" cy="64" r="6"/></g></g></svg>`;return g}
+let c=null,sel=null;try{const g=JSON.parse(localStorage.getItem('cielo-ciudad-hoy')||'null');if(g)c=C.find(x=>x.n===g[0]&&x.p===g[1])}catch(e){}
+if(!c){const z=Intl.DateTimeFormat().resolvedOptions().timeZone,a=C.filter(x=>x.z===z).sort((a,b)=>b.h-a.h);c=a[0]||C.find(x=>x.n==='Ujjain')||C[0]}
+let NP;try{NP=new Intl.DisplayNames('es',{type:'region'})}catch(e){}const pais=p=>{try{return NP?NP.of(p):p}catch(e){return p}};
+const nor=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function lugar(){const b=el('button',{type:'button',className:'en-b','aria-expanded':'false'},'Cambiar ciudad'),i=el('input',{type:'search',id:'enC',autocomplete:'off',placeholder:'Escribe tu ciudad'}),u=el('div',{className:'en-o'}),w=el('div',{className:'en-w',hidden:true},el('label',{htmlFor:'enC'},'Tu ciudad'),i,u);
+ b.onclick=()=>{w.hidden=!w.hidden;b.setAttribute('aria-expanded',!w.hidden);if(!w.hidden)i.focus()};
+ i.oninput=()=>{const m=nor(i.value);u.replaceChildren(...(m.length<2?[]:C.filter(x=>nor(x.n).includes(m)).sort((a,z)=>nor(z.n).startsWith(m)-nor(a.n).startsWith(m)||z.h-a.h).slice(0,6).map(x=>el('button',{type:'button',onclick(){c=x;try{localStorage.setItem('cielo-ciudad-hoy',JSON.stringify([x.n,x.p]))}catch(e){}todo();$('#enL .en-b').focus()}},x.n+', '+pais(x.p)))));if(m.length>1&&!u.children.length)u.append(el('span',{},'No está en la lista. Prueba con la ciudad grande más cercana.'))};
+ $('#enL').replaceChildren(el('span',{},'Para '+c.n+', '+pais(c.p)+'.'),b);$('.en-w')?.remove();$('#enL').after(w)}
+let R=null;const ahora=()=>R.h?R.h.findIndex(x=>Date.now()>=x.de&&Date.now()<x.a):-1;
+const carta=(k,a,b,t,h,...ex)=>el('article',{className:'en-t',k},el('small',{},a),el('h3',{},b),el('p',{className:'en-q'},t),el('p',{},h),...ex);
+function todo(){const ya=Date.now();R=calcula(ya,c);const T=TIT[R.i===29?15:R.i%15],g=GRU[R.i%15%5],cl=CLA.find(x=>x[3].includes(R.n)),d=DIA[R.dia],cr=R.i<15;lugar();
+ $('#enD').replaceChildren(el('article',{className:'en-g'},luna(R.e,c.lat<0),el('div',{},el('small',{},'La Luna pasa por '+NAKS[R.n].n),el('h3',{},cl[1]),el('p',{},cl[2]),el('p',{className:'en-u'},`${cl[0]}, hasta ${cuando(R.nH,c,ya)}.`))),
+  carta(P[R.dia][1],R.am?`${P[R.dia][2][0].toUpperCase()+P[R.dia][2].slice(1)}, desde que salió el Sol a las ${hm(R.am,c)}`.replace('a las 1:','a la 1:'):P[R.dia][2][0].toUpperCase()+P[R.dia][2].slice(1),(['sol'].includes(R.dia)?'Día del ':R.dia==='luna'?'Día de la ':'Día de ')+P[R.dia][0],d[0],d[1]),
+  carta('#9C8CFF',cr?'La Luna crece':'La Luna mengua',`Día lunar ${R.i%15+1}: ${T[0]}`,(/^(los|las|todos) /.test(T[1])?'Lo rigen ':'Lo rige ')+T[1],T[2],el('p',{className:'en-u'},`Es del grupo ${g[0]}, «${g[1].replace(/^(la|lo) /,'')}». Hasta ${cuando(R.tH,c,ya)}.`)));
+ $('.en-h').hidden=!R.h;if(R.h){$('#enQ').replaceChildren(...['luna','mercurio','venus','jupiter','sol','marte','saturno'].map(k=>el('button',{type:'button',k:P[k][1],'data-k':k,'aria-pressed':'false',onclick(){sel=sel===k?null:k;marca()}},orb(k),DIA[k][2])));
+  const fila=(t,a)=>[el('h4',{},t),el('div',{className:'en-r'},...a.map(x=>el('button',{type:'button',k:P[x.k][1],'data-k':x.k,onclick(){sel=sel===x.k?null:x.k;marca()},'aria-label':`De ${hm(x.de,c)} a ${hm(x.a,c)}, hora de ${P[x.k][0]}`},orb(x.k),el('b',{},hm(x.de,c)),el('small',{},P[x.k][0]))))];
+  $('#enH').replaceChildren(...fila('Desde el amanecer',R.h.slice(0,12)),...fila('Las doce siguientes',R.h.slice(12)));marca()}}
+function marca(){const j=ahora(),B=[...document.querySelectorAll('#enH button')],k=sel||R.h[j]?.k;if(!k)return;B.forEach((b,i)=>{b.classList.toggle('ya',i===j);b.classList.toggle('pa',i<j);b.classList.toggle('no',!!sel&&b.dataset.k!==sel);if(i===j)b.setAttribute('aria-current','time');else b.removeAttribute('aria-current')});for(const b of document.querySelectorAll('#enQ button'))b.setAttribute('aria-pressed',b.dataset.k===sel);
+ const q=R.h.filter((x,i)=>x.k===k&&i>=j),de=(k==='sol'?'del ':k==='luna'?'de la ':'de ')+P[k][0],t=q.map(x=>x===R.h[j]?`ahora, hasta las ${hm(x.a,c)}`.replace('las 1:','la 1:'):`${hm(x.de,c)} a ${hm(x.a,c)}`),n=sel?(t.length?t.join(' · '):'Ya pasaron. Vuelven después del próximo amanecer.'):`Ahora, hasta las ${hm(R.h[j].a,c)}`.replace('las 1:','la 1:');
+ const x=el('div',{className:'en-a',k:P[k][1]},orb(k),el('div',{},el('small',{},sel?'Horas '+de:'Hora '+de),el('h4',{},DIA[k][0]),el('p',{},DIA[k][1]),el('p',{className:'en-u'},n[0].toUpperCase()+n.slice(1))));if($('#enR').textContent!==x.textContent)$('#enR').replaceChildren(x)}
+window.__dia={calcula,CLA,TIT,ORD,get c(){return c},get r(){return R}};todo();
+setInterval(()=>{if(document.hidden)return;const t=Date.now();if(t>=R.tH||t>=R.nH||(R.h?t>=R.h[23].a:loc(t,c).getUTCDay()!==SEM.indexOf(R.dia))){if($('.en-w').hidden)todo()}else if(R.h)marca()},3e4)})();
