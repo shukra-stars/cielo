@@ -1077,6 +1077,9 @@ const RCO=Object.fromEntries(Object.entries(COR).map(([k,x])=>[x,k])),pin={dib:e
 {const M=[...document.querySelectorAll('#sal .mgr')];M.forEach((g,i)=>{g.dataset.g=i;for(const a of g.querySelectorAll('a[href^="#"]')){const x=$(a.hash);if(x)x.dataset.g=i}});
  const ob=(id,h)=>{const e=$('#'+id);if(!e)return;const F=()=>{o.disconnect();h(e);o.observe(e,{childList:true})},o=new MutationObserver(F);F()};
  for(const id in FICH)ob(id,()=>fichero(id));ob('unL',conjunto);ob('yoL',yogas);ob('luT',tarjetas);for(const id in pin)ob(id,pin[id]);ob('plL',rueda)}
+// al llegar desde una ficha de la portada (carta.html#gemas): la carta se dibuja después de abrir la página, así que se baja cuando ya está
+{const x=/^#[a-zA-Z]+$/.test(location.hash)&&document.querySelector('#carta section'+location.hash);if(x){let n=0,y=-1,k=0,fin=false;const para=()=>{fin=true};for(const e of['wheel','touchstart','pointerdown','keydown'])addEventListener(e,para,{once:true,passive:true});
+ const t=setInterval(()=>{if(fin||++n>200){clearInterval(t);return}if($('#carta').hidden||x.hidden)return;const a=Math.round(x.getBoundingClientRect().top+scrollY);k=a===y?k+1:0;y=a;x.scrollIntoView({block:'start',behavior:'instant'});if(k>=8)clearInterval(t)},100)}}
 // El menú de «Mi carta»: seis grupos con submenú. En pantalla ancha es una columna; en la estrecha, una barra que se desliza (dedo, rueda, flechas) y abre el submenú debajo. Va detrás de mi-carta.js (arma.py)
 {const nav=$('#sal'),ti=$('#saG'),iz=$('#saI'),de=$('#saD'),gr=[...nav.querySelectorAll('.mgr')],an=matchMedia('(min-width:1081px)'),ir=[...nav.querySelectorAll('a[href^="#"]')];
  const abre=(g,si)=>{for(const x of gr){const o=x===g&&si;x.classList.toggle('mab',o);x.firstElementChild.setAttribute('aria-expanded',o)}},
