@@ -593,6 +593,131 @@ function pintaGem(c,lon,con){const Q=LM.ge,I=k=>P9O.indexOf(k),pi=k=>Q.G[I(k)][0
  A.push(ta('Si quieres comprar una','Para que no te engañen',false,...Q.C.map(([a,b])=>p(a,b)),po('Sobre cómo comprar: ',el('a',{href:'https://consumer.ftc.gov/articles/buying-gemstones-diamonds-and-pearls',rel:'noopener'},'FTC, comprar piedras y perlas'),'. Sobre el coral rojo: ',el('a',{href:'https://iucn.org/sites/default/files/2022-08/red-list-of-anthozoans-factsheet.pdf',rel:'noopener'},'UICN, lista roja'),'. Las dos están en inglés. No vendemos piedras ni ganamos nada si compras una.')));
  A.push(ta('Si ya tienes una','Cómo llevarla y cuidarla',false,...Q.U.map(([a,b])=>p(a,b)),po('Lo de llevarla es de Frawley y de «La ciencia del karma». El cuidado de las piedras, del ',el('a',{href:'https://4cs.gia.edu/en-us/blog/gems-ultrasonic-cleaners/',rel:'noopener'},'Instituto Gemológico de América'),' (en inglés). Los avisos de seguridad son nuestros.')));
  $('#geL').replaceChildren(...A);window.__gem=G}
+// «Idiomas» de «Lugares». Va dentro de pagina-carta.js, delante de lugares.js (arma.py)
+// clave: nombre|cercanía al español, de 1 (muy parecido) a 4 (muy distinto)|¿otra escritura?|hola. La cercanía es una medida nuestra, para quien ya habla español
+const IDI=Object.fromEntries(`es:español|0||hola
+pt:portugués|1||olá
+it:italiano|1||ciao
+ca:catalán|1||hola
+gl:gallego|1||ola
+pap:papiamento|1||bon dia
+fr:francés|2||bonjour
+ro:rumano|2||bună
+en:inglés|2||hello
+ht:criollo haitiano|2||bonjou
+eu:vasco|4||kaixo
+de:alemán|3||hallo
+nl:neerlandés|3||hallo
+sv:sueco|3||hej
+da:danés|3||hej
+no:noruego|3||hei
+is:islandés|3||halló
+lb:luxemburgués|3||moien
+af:afrikáans|3||hallo
+ga:irlandés|4||dia dhuit
+fo:feroés|3||
+kl:groenlandés|4||aluu
+fi:finés|4||hei
+et:estonio|4||tere
+lv:letón|3||sveiki
+lt:lituano|3||labas
+pl:polaco|3||cześć
+cs:checo|3||ahoj
+sk:eslovaco|3||ahoj
+hu:húngaro|4||szia
+sl:esloveno|3||živjo
+hr:croata|3||bok
+bs:bosnio|3||zdravo
+me:montenegrino|3||zdravo
+sr:serbio|3|1|zdravo
+mk:macedonio|3|1|zdravo
+bg:búlgaro|3|1|zdravéi
+ru:ruso|3|1|privet
+uk:ucraniano|3|1|pryvit
+be:bielorruso|3|1|
+el:griego|3|1|yia sou
+sq:albanés|3||
+mt:maltés|4||
+tr:turco|3||merhaba
+az:azerí|3||salam
+kk:kazajo|4|1|sälem
+ky:kirguís|4|1|salam
+uz:uzbeko|3||salom
+tk:turcomano|3||salam
+tg:tayiko|4|1|salom
+hy:armenio|4|1|barev
+ka:georgiano|4|1|gamardjoba
+ar:árabe|4|1|marhaba
+he:hebreo|4|1|shalom
+fa:persa|4|1|salam
+ps:pastún|4|1|salam
+ku:kurdo|4||
+ur:urdu|4|1|assalam-o-aleikum
+hi:hindi|4|1|namasté
+bn:bengalí|4|1|
+ne:nepalí|4|1|namasté
+si:cingalés|4|1|ayubowan
+ta:tamil|4|1|vanakkam
+dv:maldivo|4|1|
+dz:dzongkha|4|1|kuzuzangpo
+my:birmano|4|1|mingalaba
+th:tailandés|4|1|sawasdee
+lo:lao|4|1|sabaidee
+km:jemer|4|1|suosdey
+vi:vietnamita|4||xin chào
+id:indonesio|3||halo
+ms:malayo|3||hai
+tl:filipino|3||kumusta
+tet:tetun|3||
+zh:chino mandarín|4|1|nǐ hǎo
+yue:cantonés|4|1|nei hou
+ja:japonés|4|1|konnichiwa
+ko:coreano|4|1|annyeong
+mn:mongol|4|1|sain uu
+sw:suajili|3||jambo
+am:amárico|4|1|selam
+ti:tigriña|4|1|selam
+so:somalí|4||
+rw:kiñaruanda|4||muraho
+rn:kirundi|4||amahoro
+mg:malgache|3||salama
+ny:chichewa|4||moni
+sn:shona|4||mhoro
+zu:zulú|4||sawubona
+st:sesotho|4||lumela
+tn:setsuana|4||dumela
+ss:suazi|4||sawubona
+wo:wólof|4||
+bi:bislama|2||halo
+tpi:tok pisin|2||
+mfe:criollo mauriciano|2||bonzour
+crs:criollo de Seychelles|2||bonzour
+srn:sranan|3||
+mi:maorí|3||kia ora
+sm:samoano|3||talofa
+to:tongano|3||mālō e lelei
+fj:fiyiano|3||bula
+gil:kiribatiano|3||mauri
+mh:marshalés|3||yokwe
+tvl:tuvaluano|3||talofa
+pau:palauano|4||alii
+ch:chamorro|3||håfa adai
+na:nauruano|4||`.split('\n').map(l=>{const i=l.indexOf(':'),[n,d,o,h]=l.slice(i+1).split('|');return[l.slice(0,i),{n,d:+d,o:!!o,h}]}));
+// país: idiomas, primero el que más ayuda en el día a día
+const IDP=Object.fromEntries(`AD ca es fr;AE ar en;AF fa ps;AG en;AI en;AL sq;AM hy ru;AO pt;AR es;AS sm en;AT de;AU en;AW nl pap es;AX sv;AZ az;BA bs hr sr;BB en;BD bn;BE nl fr de;BF fr;BG bg;BH ar en;BI rn fr;BJ fr;BL fr;BM en;BN ms en;BO es;BQ nl pap;BR pt;BS en;BT dz en;BW en tn;BY ru be;BZ en es;CA en fr;CC en ms;CD fr sw;CF fr;CG fr;CH de fr it;CI fr;CK en;CL es;CM fr en;CN zh;CO es;CR es;CU es;CV pt;CW nl pap;CX en zh;CY el tr en;CZ cs;DE de;DJ fr ar so;DK da;DM en;DO es;DZ ar fr;EC es;EE et ru;EG ar;EH ar es;ER ti ar;ES es ca gl eu;ET am;FI fi sv;FJ en fj hi;FK en;FM en;FO fo da;FR fr;GA fr;GB en;GD en;GE ka;GF fr;GG en;GH en;GI en es;GL kl da;GM en wo;GN fr;GP fr;GQ es fr pt;GR el;GS en;GT es;GU en ch;GW pt;GY en;HK yue en zh;HN es;HR hr;HT ht fr;HU hu;ID id;IE en ga;IL he ar;IM en;IN hi en;IO en;IQ ar ku;IR fa;IS is;IT it;JE en;JM en;JO ar;JP ja;KE sw en;KG ky ru;KH km;KI en gil;KM ar fr;KN en;KP ko;KR ko;KW ar;KY en;KZ kk ru;LA lo;LB ar fr;LC en;LI de;LK si ta en;LR en;LS st en;LT lt;LU lb fr de;LV lv ru;LY ar;MA ar fr;MC fr;MD ro ru;ME me;MF fr en;MG mg fr;MH mh en;MK mk sq;ML fr;MM my;MN mn;MO yue pt zh;MP en ch;MQ fr;MR ar fr;MS en;MT mt en;MU mfe fr en;MV dv en;MW en ny;MX es;MY ms en zh;MZ pt;NA en af;NC fr;NE fr;NF en;NG en;NI es;NL nl;NO no;NP ne;NR en na;NU en;NZ en mi;OM ar en;PA es;PE es;PF fr;PG en tpi;PH tl en;PK ur en;PL pl;PM fr;PN en;PR es en;PS ar;PT pt;PW en pau;PY es;QA ar en;RE fr;RO ro;RS sr;RU ru;RW rw en fr;SA ar;SB en;SC crs en fr;SD ar en;SE sv;SG en zh ms ta;SH en;SI sl;SJ no;SK sk;SL en;SM it;SN fr wo;SO so ar;SR nl srn;SS en ar;ST pt;SV es;SX nl en;SY ar;SZ en ss;TC en;TD fr ar;TF fr;TG fr;TH th;TJ tg ru;TK en;TL tet pt;TM tk ru;TN ar fr;TO to en;TR tr;TT en;TV tvl en;TW zh;TZ sw en;UA uk ru;UG en sw;US en es;UY es;UZ uz ru;VA it;VC en;VE es;VG en;VI en;VN vi;VU bi en fr;WF fr;WS sm en;XK sq sr;YE ar;YT fr;ZA en zu af;ZM en;ZW en sn`.split(';').map(x=>{const[p,...l]=x.split(' ');return[p,l]}));
+// facilidad para los idiomas en una carta, de 2 a 10: Mercurio da la palabra (BPHS 3.12-13), la casa 2 es la del habla (PD 1.10) y Rāhu, lo extranjero. Sumar así es cosa nuestra
+function facI(c){let p=5;const si=[],no=[],me='mercurio',e=c.estado(me),h=c.casa(me),k2=c.senor(2),ju=k=>c.junto(me,k)||PAR7.includes(k)&&c.mira(k,me),mas=(n,t)=>{p+=n;(n>0?si:no).push(t)};
+ if(FUE.includes(e))mas(2,'Mercurio, el astro de la palabra, está fuerte');else if(DEB.includes(e))mas(-1.5,'Mercurio, el astro de la palabra, está en un signo que no le acomoda');else if(e==='amigo')mas(1,'Mercurio, el astro de la palabra, está en un signo amigo');
+ if([1,2,3,4,5,9,10].includes(h))mas(1,`Mercurio está en tu casa ${h}, un buen sitio para aprender`);
+ if(ju('jupiter'))mas(1,'Júpiter, el maestro, lo apoya');if(c.junto(me,'rahu'))mas(1,'Rāhu, que atrae lo extranjero, está a su lado');if(ju('saturno'))mas(-.5,'Saturno lo hace ir despacio, aunque lo aprendido se te queda');if(c.quema(me))mas(-.5,'Mercurio está muy cerca del Sol');
+ if(k2!==me){const x=c.estado(k2);if(FUE.includes(x))mas(1,`${ar(k2)}, que guía tu casa del habla, está fuerte`);else if(DEB.includes(x))mas(-1,`${ar(k2)}, que guía tu casa del habla, está en un signo que no le acomoda`)}
+ if(c.casa('jupiter')===2||c.casa('jupiter')===3)mas(1,`Júpiter está en tu casa ${c.casa('jupiter')}, la ${c.casa('jupiter')===2?'del habla':'de la comunicación'}`);
+ return{p:max(2,min(10,p)),si,no}}
+const COMOI=['Aprendes mejor hablando desde el primer día, aunque te equivoques.','Aprendes mejor con rutina: un rato corto cada día, y escribiendo a mano.','Aprendes mejor conversando con mucha gente y con temas variados.','Aprendes mejor con canciones, series y personas a las que quieres.'];
+// un idioma para esta carta; con una ciudad, cuenta también si Mercurio o Júpiter se notan allí
+function idioma(p,e){const l=(IDP[p]||[]).map(k=>({k,...IDI[k]}));if(!l.length)return null;const G=LG.d,F=G.fi||(G.fi=facI(G.c)),a=l[0],ay=e?[...new Set(e.T.filter(y=>y.k==='mercurio'||y.k==='jupiter').map(y=>y.k))]:[],b=ay.length?(e.T.some(y=>ay.includes(y.k)&&y.w===1)?1.5:.75):0,f=min(10,F.p+b),ce=[10,9,7,5,3][a.d];
+ return{l,a,F,ay,f:max(1,min(10,Math.round(f))),ce,t:a.d===0?10:max(1,min(10,Math.round((f+ce)/2))),ya:a.d===0}}
+const nivI=n=>n>=8?'Fácil para ti':n>=6?'Bastante posible':n>=5?'Con práctica, sí':'Pide paciencia';
 // «Lugares del mundo». Va dentro de pagina-carta.js, detrás de gemas.js (arma.py). Textos: textos_lugares.txt (clave lg). Usa puntos() de momento.js y el mapa de costas.js, que se carga al acercarse
 // Rumbos: Jātaka Pārijāta 10.67 (puntos) y 11.58 (regente de la 2); nota de Santhanam a BPHS 3.38 (fuerza direccional). Signos por rumbo: JP 1.13 y PD 1.9, por triángulos; la edición de Kapileśvara los reparte de tres en tres
 // Salir o quedarse: JP 11.23-25, PD 5.9, BPHS 23.11-12 y 24.70. Nombre de la ciudad: Muhūrta Cintāmaṇi 12.1. Las líneas del mapa son de la astrología occidental moderna (Jim Lewis, años 70)
@@ -641,7 +766,7 @@ function evalua(G,x){const km=lejos(G.o,x),aq=km<30,q=cuarto(rumbo(G.o,x)),lu=[.
  T.forEach((a,i)=>T.slice(i+1).forEach(b=>{if(a.k===b.k)return;const n=trato2(a.k,b.k);if(n)pa.push({a,b,n,w:min(a.w,b.w)})}));pa.sort((a,b)=>a.n-b.n);
  let v=0,nu=0,re=min(1,pa.filter(p=>p.n<0).reduce((s,p)=>s+p.w/2,0));for(const y of T){if(y.k==='rahu'||y.k==='ketu'){if(nu)continue;nu=1}if(y.t==='c')re+=y.w;else v+=y.t==='f'?y.w:y.w/2}v-=re;if(!aq)v+=[1,.5,0,-.5][lu];
  const z=signoNombre(x.n),nn=z==null?null:(z-G.c.s.luna+12)%12+1,nb=[2,5,9,10,11].includes(nn);if(nb&&!aq)v+=.5;return{c:x,km,aq,q,lu,T,pa,z,nn,nb,re,v,n:v>=1?'f':v<=-.5?'c':'m'}}
-function lugaresDe(c,ms){const o=est.c,P={},ay=ayudan(c),R=rumbosDe(c),G={c,o,P,ay,R};for(const k of PAR9)P[k]=sobreT(k,ms);
+function lugaresDe(c,ms){const o=est.c,P={},ay=ayudan(c),R=rumbosDe(c),G={c,o,P,ay,R,lu:lon0.luna};for(const k of PAR9)P[k]=sobreT(k,ms);
  const E=C.filter(x=>x.h>=300||x.p===o.p&&x.h>=80).map(x=>evalua(G,x)),B=E.filter(e=>e.c.h>=300),cer={};
  for(const k of PAR9){cer[k]=[[],[],[],[]];for(const e of B)for(const y of e.T)if(y.k===k&&y.d<=LGC)cer[k][y.i].push({c:e.c,d:y.d,e});for(const l of cer[k])l.sort((a,b)=>b.c.h-a.c.h)}
  // las propuestas: solo ciudades favorables, una por país, a más de 800 km entre sí, la más grande si empatan, y fuera de NOIR
@@ -700,7 +825,7 @@ function mapaLg(G,k,li,w,pp){const o=G.o,c0=mer(o.lat),inv=m=>(2*Math.atan(Math.
  const zoom=(f,X=an/2,Y=al/2)=>{const u=vb.w/an,a=vb.x+X*u,b=vb.y+Y*u,n=max(6,min(top(),vb.w*f));vb.w=n;vb.x=a-X*n/an;vb.y=b-Y*n/an;lim()},encaja=()=>{const cp=pp&&mapaP[LG.pa]?.ca;if(cp){const n=max(9,(cp.x1-cp.x0)*1.2,(cp.y1-cp.y0)*1.25*an/al);vb.w=min(top(),n);vb.x=(cp.x0+cp.x1)/2-vb.w/2;vb.y=(cp.y0+cp.y1)/2-vb.w*al/an/2;lim();return}const p=(k?[]:li.map(e=>e.c)).concat(k||pp?[]:[o]);if(p.length<2){vb={x:o.lon-top()/2,y:ARR,w:360};lim();return}const xs=p.map(c=>c.lon),ys=p.map(c=>-c.lat),dx=max(...xs)-min(...xs),y0=min(...ys),y1=max(...ys),n=max(14,(dx+4)*1.35,(y1-y0+4)*1.55*an/al);vb.w=min(top(),n);vb.x=(max(...xs)+min(...xs))/2-vb.w/2;vb.y=(y0+y1)/2-vb.w*al/an*.54;lim()};
  const bot=(t,a,f)=>{const b=el('button',{type:'button'},t);b.setAttribute('aria-label',a);b.onclick=()=>{f();capa()};return b},bm=bot('+ Acercar','Acercar el mapa',()=>zoom(.55)),bn=bot('− Alejar','Alejar el mapa',()=>zoom(1/.55)),bt=bot('Ver todo','Ver todo el mapa',()=>{vb={x:o.lon-180,y:ARR,w:360};lim()}),info=el('div',{className:'lg-i',hidden:true});info.setAttribute('aria-live','polite');
  const ficha=e=>{LG.mi=e.c;const ce=el('button',{type:'button',className:'x'},'×'),ex=el('button',{type:'button',className:'pj-ve'},'Leer todo');ce.setAttribute('aria-label','Cerrar');ce.onclick=()=>{LG.mi=null;info.hidden=true;capa()};ex.onclick=()=>irC(e.c);const mal=e.pa.find(p=>p.n<0);
-  info.replaceChildren(...[ce,el('p',{},el('b',{},nomC(e.c)),' ',unaL(VER[e.n],e.n)),...e.T.slice(0,2).map(y=>el('p',{},orbe(y.k),el('b',{},ARN[y.i]+(y.t==='c'?', con esfuerzo. ':'. ')),daL(y)[y.t==='c'?1:0])),e.T.length?null:el('p',{},'Lugar tranquilo: ningún astro empuja ni frena.'),e.aq?null:usoT(e),mal?el('p',{},`${Ar(mal.a.k)} y ${ar(mal.b.k)} chocan aquí.`):null,el('div',{className:'lg-ac'},ex,calle(e.c))].filter(Boolean));info.classList.toggle('de',(e.c.lon-vb.x)/vb.w<.5);info.hidden=false;capa()};
+  info.replaceChildren(...[ce,el('p',{},el('b',{},nomC(e.c)),' ',unaL(VER[e.n],e.n)),...e.T.slice(0,1).map(y=>el('p',{},orbe(y.k),el('b',{},ARN[y.i]+(y.t==='c'?', con esfuerzo. ':'. ')),daL(y)[y.t==='c'?1:0])),e.T.length?null:el('p',{},'Lugar tranquilo: ningún astro empuja ni frena.'),e.aq?null:usoT(e),mal?el('p',{},`${Ar(mal.a.k)} y ${ar(mal.b.k)} chocan aquí.`):null,el('div',{className:'lg-ac'},ex,calle(e.c))].filter(Boolean));info.classList.toggle('de',(e.c.lon-vb.x)/vb.w<.5);info.hidden=false;capa()};
  // arrastrar y dos dedos
  const mov={p:new Map(),ha:false,d:0},pos=e=>{const r=g.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  g.addEventListener('pointerdown',e=>{mov.p.set(e.pointerId,pos(e));if(mov.p.size===1){mov.ha=false;mov.i=pos(e)}});
@@ -729,16 +854,41 @@ function vida(e){const r=VID.map(([n,i,ks],q)=>{const si=[],no=[],de=new Set();l
   const ch=e.pa.find(p=>p.n<0&&de.has(p.a.k)&&de.has(p.b.k));if(ch)v-=ch.w/2;return{n,v:max(-2,min(2,v)),si:[...new Set(si)],no:[...new Set(no)],ch}});r.push({n:'Rumbo del viaje',v:[1.5,.75,0,-.75][e.lu],si:[],no:[],ru:1});return r}
 const VCO=['amor','trabajo','hogar','ánimo','estudios','vida interior','rumbo'];
 const nivV=v=>v>=1.5?'Mejora mucho':v>=.75?'Mejora':v>0?'Mejora un poco':v===0?'Sin cambio':v>-.75?'Cuesta un poco más':v>-1.5?'Cuesta más':'Cuesta mucho más';
-function barras(e,lar){return el('ul',{className:'lg-bv'+(lar?' la':'')},...vida(e).map(x=>{const b=el('span',{className:'ba '+(x.v>0?'f':x.v<0?'c':'m'),'aria-hidden':'true'},el('i')),q=x.ru?`Queda al ${RUMB[e.q].toLowerCase()}: ${['tu mejor rumbo','un buen rumbo para ti','un rumbo medio para ti','tu rumbo más flojo'][e.lu]}.`:[x.si.length?`Suma${x.si.length>1?'n':''} ${une(x.si.map(ar))}.`:'',x.no.length?`Pide${x.no.length>1?'n':''} esfuerzo ${une(x.no.map(ar))}.`:'',x.ch?`${Ar(x.ch.a.k)} y ${ar(x.ch.b.k)} chocan, y eso resta.`:''].filter(Boolean).join(' ')||'Ningún astro toca esta parte allí.';b.style.setProperty('--w',Math.abs(x.v)*25+'%');return el('li',{},el('span',{className:'no'},x.n),b,el('span',{className:'ni'},x.ru?['Muy bueno','Bueno','Medio','Flojo'][e.lu]:x.v===0&&(x.si.length||x.no.length)?'Se equilibra':nivV(x.v)),lar?el('small',{},q):null)}))}
+function barras(e,lar){return el('ul',{className:'lg-bv'+(lar?' la':'')},...vida(e).map(x=>{const b=el('span',{className:'ba '+(x.v>0?'f':x.v<0?'c':'m')+' n'+(x.v>=1.5?5:x.v>=.75?4:x.v>0?6:x.v===0?0:x.v>-.75?3:x.v>-1.5?2:1),'aria-hidden':'true'},el('i')),q=x.ru?`Queda al ${RUMB[e.q].toLowerCase()}: ${['tu mejor rumbo','un buen rumbo para ti','un rumbo medio para ti','tu rumbo más flojo'][e.lu]}.`:[x.si.length?`Suma${x.si.length>1?'n':''} ${une(x.si.map(ar))}.`:'',x.no.length?`Pide${x.no.length>1?'n':''} esfuerzo ${une(x.no.map(ar))}.`:'',x.ch?`${Ar(x.ch.a.k)} y ${ar(x.ch.b.k)} chocan, y eso resta.`:''].filter(Boolean).join(' ')||'Ningún astro toca esta parte allí.';b.style.setProperty('--w',Math.abs(x.v)*25+'%');return el('li',{},el('span',{className:'no'},x.n),b,el('span',{className:'ni'},x.ru?['Muy bueno','Bueno','Medio','Flojo'][e.lu]:x.v===0&&(x.si.length||x.no.length)?'Se equilibra':nivV(x.v)),lar?el('small',{},q):null)}))}
 // ¿vivir, mudarte un tiempo o solo de visita? Tres balances nuestros a partir del de la ciudad (e.v). Lo que cuesta (e.re) pesa la mitad en una visita, entero en un tiempo y una vez y media al vivir allí
 // A vivir le suma o resta el hogar; a un tiempo, el trabajo y los estudios. Sin un astro que ayude cerca, vivir y mudarse no pasan de «puede ir bien»
 const USO=['Vivir allí','Mudarte un tiempo','Ir de visita'],enNo=(e,G)=>NOIR.includes(e.c.p)&&e.c.p!==G.o.p;
 function usos(e,G=LG.d){const V=vida(e),ay=e.T.some(y=>y.t==='f'),no=enNo(e,G),top=x=>ay?x:min(x,.99),du=[...new Set(e.T.filter(y=>y.t==='c').map(y=>y.k))].slice(0,2),n2=i=>VCO[i],
   lis=(l,...x)=>{const a=l.filter(i=>V[i].v>0).map(n2),b=l.filter(i=>V[i].v<0).map(n2),r=[a.length?`A favor: ${une(a)}.`:'',b.length?`Cuesta más: ${une(b)}.`:'',...x].filter(Boolean);return r.join(' ')||'Nada empuja ni frena: depende de tus planes.'},exi=(a,b)=>du.length?`${Ar(du[0])}${du[1]?' y '+ar(du[1]):''} ${du[1]?'piden':'pide'} esfuerzo${du[1]?b:a}.`:'',sin=ay?'':'Ningún astro que te ayude está cerca, así que no lo damos por seguro.';
- return[[top(e.v-e.re/2+V[2].v/2),lis([2,1,0],exi(', y viviendo allí se nota cada día',', y viviendo allí se nota cada día'),sin)],[top(e.v+(V[1].v+V[4].v)/4),lis([1,4],exi(', pero sabes que tiene fin',', pero sabes que tiene fin'),sin)],[e.v+e.re/2,lis([6,5],exi(', y en pocos días se nota menos',', y en pocos días se nota menos'))]].map(([v,q],i)=>({n:USO[i],v,q:no?'Hay guerra o avisos serios de no viajar en nuestra lista. Eso pesa más que la carta.':q,c:no?'c':v>=1?'f':v>=0?'m':'c',t:no?'Ahora no':v>=1?'Buena idea':v>=0?'Puede ir bien':'Te costaría'}))}
-// el resumen en una frase
-function mejorU(e){const u=usos(e);return enNo(e,LG.d)?['Ahora no','c']:u[0].v>=1?['Buena para vivir','f']:u[1].v>=1?['Buena para un tiempo','f']:u[2].v>=1?['Mejor de visita','f']:u.some(x=>x.v>=0)?['Pruébala antes','m']:['Te costaría','c']}
-const usoT=(e,lar)=>el('ul',{className:'lg-us'+(lar?' la':'')},...usos(e).map((x,i)=>{const g=s('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});g.append(s('path',{d:[LGI[3],'M4 9h16v11H4ZM9 9V5h6v4M9 9v11M15 9v11','M3 13l18-8-5 16-4-6ZM12 15l9-10'][i]}));return el('li',{className:x.c},g,el('span',{},x.n),el('b',{},x.t),lar?el('small',{},x.q):null)}));
+ const pu=v=>no?0:max(1,min(10,v>=1?7+floor((v-1)/.7+1e-9):floor(4+3*v+1e-9)));return[[top(e.v-e.re/2+V[2].v/2),lis([2,1,0],exi(', y viviendo allí se nota cada día',', y viviendo allí se nota cada día'),sin)],[top(e.v+(V[1].v+V[4].v)/4),lis([1,4],exi(', pero sabes que tiene fin',', pero sabes que tiene fin'),sin)],[e.v+e.re/2,lis([6,5],exi(', y en pocos días se nota menos',', y en pocos días se nota menos'))]].map(([v,q],i)=>({n:USO[i],v,p:pu(v),q:no?'Hay guerra o avisos serios de no viajar en nuestra lista. Eso pesa más que la carta.':q,c:no?'c':v>=1?'f':v>=0?'m':'c',t:no?'Ahora no':v>=1?'Buena idea':v>=0?'Puede ir bien':'Te costaría'}))}
+// barra de diez tramos: de rojo (1) a verde (10). El número va siempre escrito al lado
+const colN=n=>n<=1?1:n<=3?2:n<=6?3:n<=8?4:5,metro=(n,t)=>{const b=el('span',{className:'lg-me n'+colN(n),role:'img','aria-label':`${t}: ${n} de 10`},el('i'));b.style.setProperty('--w',n*10+'%');return b},
+ icoL=d=>{const g=s('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});g.append(s('path',{d}));return g},ICU=[LGI[3],'M4 9h16v11H4ZM9 9V5h6v4M9 9v11M15 9v11','M3 13l18-8-5 16-4-6ZM12 15l9-10'],ICI='M4 5h16v11H11l-5 4v-4H4ZM8 9h8M8 12h5';
+const usoT=(e,lar)=>el('ul',{className:'lg-us'+(lar?' la':'')},...usos(e).map((x,i)=>el('li',{className:x.c},icoL(ICU[i]),el('span',{className:'no'},x.n),metro(x.p,x.n),el('b',{},x.t,el('small',{},` ${x.p} de 10`)),lar?el('small',{className:'q'},x.q):null)));
+// ¿me mudo? La respuesta en grande, cuánto tiempo y cuándo
+const FALLO={viv:['Sí, para vivir allí','Años, si lo demás te cuadra','f'],tie:['Sí, pero por un tiempo','De seis meses a dos años','g'],vis:['Mejor solo de visita','De una a tres semanas','v'],pru:['Pruébala antes de decidir','Unas semanas primero, y después decides','m'],cos:['No te la recomendamos para vivir','Pocos días, y con calma','c'],no:['Ahora no','Espera a que cambien los avisos de viaje','c']};
+function fallo(e){const u=usos(e);return enNo(e,LG.d)?'no':u[0].v>=1?'viv':u[1].v>=1?'tie':u[2].v>=1?'vis':u.some(x=>x.v>=0)?'pru':'cos'}
+// cuándo: subperíodos de los próximos diez años. Suman los astros que te ayudan en esa ciudad, los que guían tus casas 9 y 12 (lo lejano) o la 4 (el hogar) y Rāhu; restan los exigentes de allí. Medida nuestra
+function cuandoL(e){const G=LG.d,c=G.c,ya=Date.now(),fin=ya+10*31557e6,cl=k=>e.T.some(y=>y.k===k&&y.t==='f'),du=k=>e.T.some(y=>y.k===k&&y.t==='c'),gu=k=>[9,12,4].filter(n=>c.senor(n)===k),pt=k=>(cl(k)?2:0)+(du(k)?-2:0)+(gu(k).length?1:0)+(k==='rahu'&&!du(k)?.5:0)+(G.ay.includes(k)?.5:0);
+ G.su??=CARTA.dasas(G.lu,LG.ms).flatMap(d=>CARTA.antar(d).map(a=>({...a,m:d.k})));
+ const l=G.su.filter(a=>a.hasta>ya+60*864e5&&a.de<fin).map(a=>({...a,de:max(a.de,ya),v:pt(a.k)+pt(a.m)*.25,cl:cl(a.k),du:du(a.k),gu:gu(a.k)}));
+ return{si:l.filter(a=>a.v>=1.5).sort((a,b)=>b.v-a.v||a.de-b.de).slice(0,2).sort((a,b)=>a.de-b.de),no:l.filter(a=>a.v<=-1).sort((a,b)=>a.de-b.de)[0]||null}}
+const mesL=t=>new Date(t).toLocaleDateString('es',{month:'long',year:'numeric',timeZone:'UTC'}),tramo=a=>`${a.de<=Date.now()+864e5?'desde ahora':'de '+mesL(a.de)} hasta ${mesL(a.hasta)}`,
+ porT=a=>`Es tu etapa de ${NOM[a.k]}${a.cl?', que te ayuda en esa ciudad':''}${a.gu.length?`${a.cl?' y':', que'} guía tu casa ${une(a.gu.map(String))}, ${a.gu.some(n=>n!==4)?'la de lo lejano':'la del hogar'}`:''}.`;
+function mudar(e,lar){const k=fallo(e),F=FALLO[k],w=k==='no'?null:cuandoL(e),dl=(t,...h)=>el('div',{},el('dt',{},t),el('dd',{},...h));
+ return el('div',{className:'lg-mu '+F[2]+(lar?' la':'')},el('p',{className:'pr'},lar?`¿Te conviene mudarte a ${e.c.n}?`:'¿Mudarte allí?'),el('p',{className:'re'},F[0]),el('dl',{},...[dl('Cuánto tiempo',F[1]+'.'),
+  w?dl('Mejores fechas',...(w.si.length?(lar?w.si:w.si.slice(0,1)).map(a=>el('span',{className:'fe'},mayus(tramo(a))+'.',lar?el('small',{},' '+porT(a)):null)):['Ninguna destaca en los próximos diez años: elige por lo práctico.'])):null,
+  lar&&w?.no?dl('Con más calma',`${mayus(tramo(w.no))}. ${Ar(w.no.k)} es exigente en esa ciudad.`):null].filter(Boolean)))}
+// el idioma, con sus barras
+function pintaIdi(p,e,lar){const x=idioma(p,e);if(!x)return null;const ot=x.l.slice(1).map(q=>q.n);
+ if(!lar)return el('p',{className:'lg-il'},icoL(ICI),el('span',{},el('b',{},mayus(x.a.n)+'. '),x.ya?'No necesitas aprender otro idioma.':nivI(x.t)+` (${x.t} de 10).`));
+ const fi=(t,n)=>el('li',{},el('span',{className:'no'},t),metro(n,t),el('b',{},n+' de 10')),F=x.F;
+ return el('div',{className:'lg-vd lg-id'},el('h4',{},icoL(ICI),'El idioma'),el('p',{},el('b',{},`Se habla ${x.a.n}. `),ot.length?`También: ${une(ot)}. `:'',x.ya?'Ya lo entiendes: no necesitas aprender otro.':x.a.h?`«Hola» se dice «${x.a.h}».`:''),
+  ...(x.ya?[ot.length?el('p',{className:'po'},'En algunas zonas te ayudará aprender algo de los otros.'):null]:[el('p',{className:'re'},`¿Te será fácil hablarlo? ${nivI(x.t)}.`),el('ul',{className:'lg-ib'},fi('Tu facilidad, según tu carta',x.f),fi('Parecido con el español',x.ce),fi('En conjunto',x.t)),
+   el('p',{},['','Se parece mucho al español: lo entenderás pronto.','Comparte muchas palabras con el español.','Es distinto del español, pero se puede con constancia.','Es muy distinto del español: cuenta con más tiempo.'][x.a.d]+(x.a.o?' Además, se escribe con otras letras o signos.':'')),
+   F.si.length?el('p',{},el('b',{},'A tu favor: '),mayus(F.si.join('; '))+'.'):null,F.no.length?el('p',{},el('b',{},'Te pide más: '),mayus(F.no.join('; '))+'.'):null,x.ay.length?el('p',{},el('b',{},'En esta ciudad: '),`${une(x.ay.map(ar))} se nota${x.ay.length>1?'n':''} allí, y eso ayuda a aprender.`):null,
+   el('p',{},el('b',{},'Tu manera: '),COMOI[LG.d.c.s.mercurio%4]),el('p',{className:'po'},'Que Mercurio da la palabra y que la casa 2 es la del habla viene de los libros ',ref('BPHS 3.12–13; PD 1.10'),'. Los puntos son nuestros. Practicar cuenta más que la carta.')])
+  .filter(Boolean))}
 const notaS=e=>{const S=LG.d.S.i,f=e.c.p!==LG.o.p;return(S===0?(f?'Además, tu carta tiene más señales de salir de tu tierra.':'Tu carta tiene más señales de salir de tu tierra que de quedarte.'):S===1?(f?'Ten en cuenta que tu carta tiene más señales de quedarte cerca de tus raíces.':'Además, tu carta tiene más señales de quedarte cerca de tus raíces.'):'Sobre salir de tu tierra o quedarte, tu carta no se inclina.')+' Esta medida es nuestra. Papeles, trabajo, dinero y tu gente pesan más que la carta.'};
 // llevar el mapa hasta una ciudad, y verla en un mapa de calles
 const irM=c=>{if(LG.ir)LG.ir(c);else LG.pend=c;($('.lg-mw')||$('#lgV')).scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})},
@@ -752,7 +902,7 @@ function pintaPropuestas(){const G=LG.d,Q=LM.lg,V=$('#lgV');if(!G){V.hidden=true
   l.length?el('div',{className:'lg-g'},...l.map((e,i)=>{const b=e.T.find(y=>y.t==='f'),x=el('div',{className:'lg-t1'}),mal=e.pa.find(p=>p.n<0),du=e.T.find(y=>y.t==='c'),bt=el('button',{type:'button',className:'pj-ve'},'Leer todo');bt.setAttribute('aria-label','Explicar '+e.c.n);bt.onclick=()=>irC(e.c);x.style.setProperty('--k',b?ARC[b.i]:'#8C9BD0');
    const bu=e.T.filter(y=>y.t!=='c').slice(0,3),h4=el('h4',{},enM(e.c,e.c.n,'lg-nb'),el('small',{},pais(e.c.p)));
    x.append(...[el('div',{className:'lg-h'},el('span',{className:'lg-no'},String(i+1)),h4,unaL(VER[e.n],e.n)),
-    usoT(e),el('p',{className:'lg-tt'},'Qué cambia en tu vida allí'),barras(e),
+    mudar(e),usoT(e),pintaIdi(e.c.p,e),el('p',{className:'lg-tt'},'Qué cambia en tu vida allí'),barras(e),
     el('p',{className:'lg-tt'},'Qué puedes obtener'),
     bu.length?el('ul',{},...bu.map(y=>el('li',{},orbe(y.k),el('span',{},el('b',{},`${ARN[y.i]}, por ${ar(y.k)}. `),daL(y)[0],y.w<1?' Está algo lejos: se nota poco.':'')))):el('p',{className:'lg-cu'},'Un lugar tranquilo: ningún astro que te ayude empuja allí.'),
     el('p',{className:'lg-tt'},'Por qué'),
@@ -782,6 +932,11 @@ const ORD=[['Para vivir',e=>e.u[0].v],['Para un tiempo',e=>e.u[1].v],['De visita
 function evalP(p){const G=LG.d;if(LG.pe?.p===p&&LG.pe.G===G)return LG.pe.l;const to=C.filter(c=>c.p===p).sort((a,b)=>b.h-a.h),gr=to.filter(c=>c.h>=20),l=(gr.length>3?gr:to.slice(0,12)).map(c=>{const e=evalua(G,c);e.u=usos(e);e.V=vida(e);return e}).filter(e=>!e.aq);LG.pe={p,G,l};return l}
 // países con las mejores ciudades para vivir: la media de las tres mejores entre las grandes
 function mejoresP(){const G=LG.d;if(G.mejP)return G.mejP;const m={};for(const e of G.E)if(!e.aq&&e.c.h>=300&&!NOIR.includes(e.c.p)&&e.c.p!==G.o.p)(m[e.c.p]??=[]).push(usos(e)[0].v);return G.mejP=Object.entries(m).filter(x=>x[1].length>1).map(([p,l])=>[p,l.sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0)/min(3,l.length)]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0])}
+// ¿mudarte a este país?: la respuesta, y una barra con cuántas ciudades hay de cada clase
+function resP(p,l,no){const n={};for(const e of l){const k=fallo(e);n[k]=(n[k]||0)+1}const T=l.length,vi=n.viv||0,q=no?['Ahora no','c']:vi>=T/2?['Sí: la mayoría de sus ciudades te van bien','f']:vi?['Sí, si eliges bien la ciudad','g']:n.tie?['Mejor por un tiempo','g']:n.vis?['Mejor solo de visita','v']:n.pru?['Pruébalo antes de decidir','m']:['No te lo recomendamos para vivir','c'],
+ E=[['viv','Para vivir'],['tie','Para un tiempo'],['vis','De visita'],['pru','Probar antes'],['cos','Te costarían'],['no','Ahora no']].filter(x=>n[x[0]]);
+ return el('div',{className:'lg-mu la '+q[1]},el('p',{className:'pr'},`¿Mudarte a ${pais(p)}?`),el('p',{className:'re'},q[0]),el('p',{},T===1?'Miramos una ciudad.':`Miramos ${T} ciudades. Cada color es una clase:`),
+  el('div',{className:'lg-st','aria-hidden':'true'},...E.map(([k])=>{const i=el('i',{className:'k-'+k});i.style.flexGrow=n[k];return i})),el('ul',{className:'lg-sl'},...E.map(([k,t])=>el('li',{},el('i',{className:'k-'+k}),el('b',{},String(n[k])),' '+t))))}
 function eliP(p,sin){LG.pa=p;LG.po??=0;LG.mp=true;LG.k=LG.mi=null;$('#lgNC').value=pais(p);$('#lgNE').textContent='';pintaPais();if(window.COSTAS&&!$('#lgM').hidden)pintaMapa();if(!sin)$('#lgNR').scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})}
 function pintaPais(){const G=LG.d,R=$('#lgNR'),S=$('#lgNS');if(!G){R.replaceChildren();S.replaceChildren();return}
  const chip=(t,on,f,k)=>{const b=el('button',{type:'button'},t);b.setAttribute('aria-pressed',on);b.style.setProperty('--k',k);b.onclick=f;return b},mj=[G.o.p,...mejoresP()];
@@ -789,10 +944,10 @@ function pintaPais(){const G=LG.d,R=$('#lgNR'),S=$('#lgNS');if(!G){R.replaceChil
  const p=LG.pa;if(!p){R.replaceChildren();return}
  const l=evalP(p),o=ORD[LG.po??=0],or=[...l].sort((a,b)=>o[1](b)-o[1](a)||b.v-a.v||b.c.h-a.c.h),lj=[];// separadas al menos 60 km, para no repetir la misma zona
  for(const e of or)if(lj.length<8&&!lj.some(q=>lejos(q.c,e.c)<60))lj.push(e);LG.pl=lj;
- const cu={};for(const e of l){const t=mejorU(e)[0];cu[t]=(cu[t]||0)+1}const me=ORD.map(([t,f])=>[t,[...l].sort((a,b)=>f(b)-f(a)||b.v-a.v||b.c.h-a.c.h)[0],f]).filter(x=>x[1]&&x[2](x[1])>0),gm=[...new Set(me.map(x=>x[1]))].map(e=>[e,me.filter(x=>x[1]===e).map(x=>x[0].toLowerCase())]),no=NOIR.includes(p)&&p!==G.o.p,
- fila=(e,i)=>{const[t,c]=mejorU(e),a=VCO.filter((x,j)=>j<6&&e.V[j].v>0),b=VCO.filter((x,j)=>j<6&&e.V[j].v<0),bt=el('button',{type:'button',className:'pj-ve'},'Leer todo');bt.setAttribute('aria-label','Explicar '+e.c.n);bt.onclick=()=>irC(e.c);return el('li',{},el('span',{className:'lg-no'},String(i+1)),el('div',{},el('div',{className:'lg-fh'},enM(e.c,e.c.n,'lg-nb'),unaL(t,c)),usoT(e),el('p',{},a.length?`Mejora: ${une(a)}. `:'',b.length?`Cuesta más: ${une(b)}. `:'',!a.length&&!b.length?'Lugar tranquilo: ningún astro empuja ni frena. ':'',`Queda al ${RUMB[e.q].toLowerCase()}${e.lu===0?', tu mejor rumbo':''}.`),bt))};
+ const me=ORD.map(([t,f])=>[t,[...l].sort((a,b)=>f(b)-f(a)||b.v-a.v||b.c.h-a.c.h)[0],f]).filter(x=>x[1]&&x[2](x[1])>0),gm=[...new Set(me.map(x=>x[1]))].map(e=>[e,me.filter(x=>x[1]===e).map(x=>x[0].toLowerCase())]),no=NOIR.includes(p)&&p!==G.o.p,
+ fila=(e,i)=>{const a=VCO.filter((x,j)=>j<6&&e.V[j].v>0),b=VCO.filter((x,j)=>j<6&&e.V[j].v<0),bt=el('button',{type:'button',className:'pj-ve'},'Leer todo');bt.setAttribute('aria-label','Explicar '+e.c.n);bt.onclick=()=>irC(e.c);return el('li',{},el('span',{className:'lg-no'},String(i+1)),el('div',{},el('div',{className:'lg-fh'},enM(e.c,e.c.n,'lg-nb')),mudar(e),usoT(e),el('p',{},a.length?`Mejora: ${une(a)}. `:'',b.length?`Cuesta más: ${une(b)}. `:'',!a.length&&!b.length?'Lugar tranquilo: ningún astro empuja ni frena. ':'',`Queda al ${RUMB[e.q].toLowerCase()}${e.lu===0?', tu mejor rumbo':''}.`),bt))};
  R.replaceChildren(...[el('h3',{},pais(p)),no?el('p',{className:'oj'},'Ojo: este país está en guerra o con avisos serios de no viajar en nuestra lista. Eso pesa más que cualquier carta.'):null,
-  l.length?el('p',{},`Miramos ${l.length===1?'una ciudad':l.length+' ciudades'}: ${une(['Buena para vivir','Buena para un tiempo','Mejor de visita','Pruébala antes','Te costaría','Ahora no'].filter(t=>cu[t]).map(t=>`${cu[t]} ${({'Buena para vivir':'para vivir','Buena para un tiempo':'para un tiempo','Mejor de visita':'mejor de visita','Pruébala antes':'para probar antes de decidir','Te costaría':'que te '+(cu[t]===1?'costaría':'costarían')+' más','Ahora no':'sin recomendar por seguridad'})[t]}`))}.`):el('p',{},'No tenemos otras ciudades de este país.'),
+  l.length?resP(p,l,no):el('p',{},'No tenemos otras ciudades de este país.'),pintaIdi(p,null,1),
   gm.length&&!no?el('p',{className:'lg-tt'},'Las que más destacan'):null,gm.length&&!no?el('dl',{className:'lg-re'},...gm.map(([e,t])=>el('div',{},el('dt',{},enM(e.c,e.c.n,'lg-nb')),el('dd',{},mayus(une(t))+'.')))):null,
   l.length?el('p',{className:'lg-tt'},'Ordenar las ciudades por'):null,l.length?el('div',{className:'lg-b'},...ORD.map(([t],i)=>chip(t,i===LG.po,()=>{LG.po=i;eliP(p,1);$('#lgNR [aria-pressed=true]').focus({preventScroll:true})},[ARC[3],'#A585E0','#4FC97F',ARC[2],ARC[1],ARC[3],'#A585E0'][i]))):null,
   l.length?el('ol',{className:'lg-pl'},...lj.map(fila)):null,l.length>lj.length?el('p',{className:'po'},'Ponemos hasta ocho, sin repetir la misma zona, y miramos las de más de 20 000 habitantes. Si falta la que buscas, escríbela más abajo.'):null].filter(Boolean))}
@@ -806,7 +961,7 @@ function pintaCiudad(){const G=LG.d,Q=LM.lg,x=LG.ciu,R=$('#lgR');if(!x||!LG.o){R
   const pq=[];if(!aq){if(NOIR.includes(x.p)&&x.p!==o.p)pq.push('su país está en nuestra lista de avisos serios de no viajar');if(x.h<(x.p===o.p?80:300))pq.push(`tiene menos de ${x.p===o.p?80:300} 000 habitantes`);if(e.n!=='f')pq.push(`su balance es ${e.n==='m'?'mixto':'de cuidado'}, y proponemos primero las favorables`);else if(!e.T.some(y=>y.t==='f'&&y.w===1))pq.push(`ningún astro que te ayuda está a menos de ${LGC} km, y eso es lo primero que pedimos`)}
   const en=VIS.filter(([k])=>G.L[k].some(q=>q.c===x)).map(v=>'«'+v[1]+'»');
   tr.push(el('p',{className:'lg-fr'},chi(e.n,VER[e.n]),aq?'Es donde naciste: lo de aquí es tu punto de partida.':{f:'Según tu carta, es un lugar positivo para ti, para viajar o para quedarte un tiempo.',m:'Según tu carta, tiene cosas a favor y otras que cuidar. Puedes ir bien, sabiendo cuáles son.',c:'Según tu carta, te pediría más esfuerzo. No es un no: ve con calma y cuida lo de abajo.'}[e.n]),
-   aq?null:el('div',{className:'lg-vd'},el('h4',{},'¿Vivir, mudarte un tiempo o solo de visita?'),usoT(e,1),el('p',{className:'po'},notaS(e))),
+   aq?null:mudar(e,1),aq?null:el('div',{className:'lg-vd'},el('h4',{},'Vivir, un tiempo o de visita: compara'),usoT(e,1),el('p',{className:'po'},notaS(e)),el('p',{className:'po'},'Las fechas salen de tus períodos ',ref('BPHS 46.12–16'),'. Unirlas a una ciudad es cosa nuestra. Si tu hora de nacimiento no es exacta, pueden moverse semanas o meses.')),aq?null:pintaIdi(x.p,e,1),
    aq?null:el('div',{className:'lg-vd'},el('h4',{},'Qué cambia en tu vida allí'),el('p',{className:'po'},'El centro es «sin cambio». Hacia la derecha, mejora. Hacia la izquierda, cuesta más.'),barras(e,1),el('p',{className:'po'},'La medida es nuestra: sale de los astros que se notan en esa ciudad. Es una guía, no una promesa.')),
    el('div',{className:'lg-2'},lis('Qué puedes obtener',A,'f'),lis('Qué te puede costar',B,'c')),NOIR.includes(x.p)?el('p',{className:'oj'},'Ojo: es un país en guerra o con avisos serios de no viajar en nuestra lista. Eso pesa más que cualquier carta.'):null,
    aq?null:el('p',{},el('b',{},en.length?'Sale en la lista: ':'¿Por qué no sale en la lista? '),en.length?une(en)+'.':pq.length?mayus(une(pq))+'.':'Es favorable, pero hay otras con mejor balance o más grandes cerca, y ponemos solo una por país y por zona.'))}
@@ -852,7 +1007,7 @@ let lgV=false;function traeMapa(){if(window.COSTAS){pintaMapa();return}if(lgV)re
  ci.oninput=()=>{$('#lgNE').textContent='';L1=busca();i=L1.length?0:-1;ve()};
  ci.onkeydown=e=>{if(op.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();i=(i+(e.key==='ArrowDown'?1:-1)+L1.length)%L1.length;ve()}else if(e.key==='Enter'){e.preventDefault();va(L1[i])}else if(e.key==='Escape')ab(false)};ci.onblur=()=>ab(false);
  $('#lgNF').onsubmit=e=>{e.preventDefault();const x=busca()[0];if(x)va(x);else $('#lgNE').textContent='No encontramos ese país. Escríbelo en español y elígelo de la lista.'}}
-window.__lugf={rumbo,cuarto,angulos,signoNombre,sobreT,lejos,rumbosDe,salirDe,evalua,trato2,vida,usos,eliP,elige:c=>{LG.ciu=c;pintaCiudad()}};// para las pruebas
+window.__lugf={rumbo,cuarto,angulos,signoNombre,sobreT,lejos,rumbosDe,salirDe,evalua,trato2,vida,usos,eliP,fallo,cuandoL,idioma,facI,IDI,IDP,elige:c=>{LG.ciu=c;pintaCiudad()}};// para las pruebas
 // «Bhṛgu: los astros en tus casas». Va dentro de pagina-carta.js, detrás de lugares.js (arma.py). Textos: textos_bhrigu.txt (clave bh). Hace falta la hora
 // Del libro: qué da cada astro en cada casa, y que mejora en signo propio, exaltado o con astros amables, y pesa más caído o con astros exigentes. Elección nuestra: quién es amable, según ben() de carta.js
 const BHC=k=>k==='rahu'||k==='ketu'?'nodos':k,BHN={sol:'el Sol',luna:'la Luna',marte:'Marte',mercurio:'Mercurio',jupiter:'Júpiter',venus:'Venus',saturno:'Saturno',nodos:'Rāhu y Ketu'};
