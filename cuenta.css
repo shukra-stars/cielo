@@ -366,7 +366,7 @@ summary .orb,#lista .orb,#moT .orb{margin-right:10px;vertical-align:-3px}#lista 
 body{background:radial-gradient(60rem 34rem at 4% -6rem,light-dark(oklch(.86 .09 300 / .75),oklch(.38 .15 300 / .75)),transparent 72%),radial-gradient(52rem 30rem at 48% -10rem,light-dark(oklch(.88 .09 350 / .7),oklch(.4 .16 350 / .6)),transparent 72%),radial-gradient(56rem 34rem at 100% -8rem,light-dark(oklch(.88 .08 235 / .7),oklch(.36 .12 250 / .7)),transparent 72%),var(--bg);background-repeat:no-repeat}
 #barra{background:none;border-color:color-mix(in oklab,var(--ink) 14%,transparent)}
 #ir a[aria-current]{font-weight:600}#ir a[aria-current]::after{height:3px;border-radius:3px;background:linear-gradient(90deg,oklch(.75 .16 60),oklch(.68 .2 350))}
-#marca::before{content:"";display:inline-block;width:20px;height:20px;margin-right:10px;border-radius:50%;vertical-align:-1px;background:radial-gradient(circle at 34% 28%,#fff3d0,#ffb23d 50%,#e0457f)}
+#marca::before{content:"";display:inline-block;width:24px;height:24px;margin-right:10px;vertical-align:-3px;background:url(icono.svg) center/contain no-repeat}
 #ir a,#cta #don{color:color-mix(in oklab,var(--ink) 82%,transparent)}#ir a[aria-current]{color:var(--ink)}
 #cta button,.ab button,#b3 button,#tN,#v3,#gN button,.bts button{border-radius:99px}
 .bt,#invita button,#mios a.bt,#eleg .gu,#vc .bt{border-radius:99px;background:linear-gradient(95deg,oklch(.82 .14 75),oklch(.76 .14 25));color:#2a0d1c}
