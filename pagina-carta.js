@@ -1337,7 +1337,7 @@ function pintaAhora(c,lon,asc,con){const co=$('#ahT');window.__ahora=null;if(!co
 const DOSB=['calor, descanso y horarios parecidos','frescura, calma y comer a tus horas','moverte cada día, variar y comer ligero'];// resumen nuestro de «te sienta bien» (textos_cuerpo.txt, @H)
 function pintaEnUna(c,con,duda){const n=window.__nav,o=window.__oficio,m=window.__momento,V=LM.nv,p1=t=>fin(t.split('. ')[0])+'.',f=ms=>new Date(ms).toLocaleDateString('es',{month:'long',year:'numeric'}),del=k=>k==='sol'?'del Sol':'de '+ar(k),O=LM.of.CA[PAR9.indexOf(o.top[0])],T=[];
  // [título, lo principal, detalle, sección, color, lista de fichas y ficha]
- T.push(['Quién eres',con?`Te muestras ${LM.signo[c.L]}. Por dentro sientes ${LM.signo[c.s.luna]}.`:`Por dentro sientes ${LM.signo[c.s.luna]}.`,`${con?`Ascendente en ${SIG[c.L]} y `:''}Luna en ${SIG[c.s.luna]}`,'unida','#9DB2E8']);
+ T.push(['Quién eres',con?`${LM.cj.AS[c.L][0]}, ${LM.cj.AH[c.casa(c.senor(1))-1][0]}. ${LM.cj.LS[c.s.luna][0]}, ${LM.cj.LH[c.casa('luna')-1][0]}.`:`${LM.cj.LS[c.s.luna][0]}. ${LM.cj.LS[c.s.luna][1]}.`,`${con?`Ascendente en ${SIG[c.L]} y `:''}Luna en ${SIG[c.s.luna]}`,'unida','#9DB2E8']);
  if(con){const k=c.karakas()[0][0];T.push(['Tu propósito',`Vive en ${p1(V.PR[n.casa(k)-1])}`,`Lo lleva ${ar(k)}, el planeta de tu alma`,'navamsa',COL.jupiter,'nvL','Tu propósito'])}else T.push(['Tu propósito',`Se expresa ${LM.signo[c.s.sol]}.`,`Sol en ${SIG[c.s.sol]}`,'unida',COL.jupiter]);
  T.push(con?['Amor',`Tu manera de querer: ${p1(LM.pr.VE[c.s.venus])} Con el tiempo te hace bien ${LM.pr.BU[(n.L+6)%12]}.`,`Venus en ${SIG[c.s.venus]} y casa 7 de tu navāṃśa en ${SIG[(n.L+6)%12]}`,'navamsa',COL.venus,'nvL','Tu pareja en la navāṃśa']:['Amor',`Tu manera de querer: ${p1(LM.pr.VE[c.s.venus])}`,`Venus en ${SIG[c.s.venus]}`,'planetas',COL.venus,'plL','Venus']);
  T.push(['Trabajo',`Tu campo más fuerte: ${O[0]}. Aportas ${O[2]}.`,`El astro que más habla es ${ar(o.top[0])}`,'oficio',COL.mercurio]);
@@ -1369,6 +1369,74 @@ async function imHaz(){const v=im.n=(im.n||0)+1,[W,H]=IMT[im.f],F=im.F,z=documen
  for(const b of $('#imF').querySelectorAll('button'))b.onclick=()=>{im.f=b.dataset.f;for(const o of $('#imF').children)o.setAttribute('aria-pressed',o===b);n.textContent='';imHaz()};
  $('#imD').onclick=()=>{baja(im.u,im.b.name);n.textContent='Imagen guardada en tus descargas.'};
  $('#imC').onclick=async()=>{n.textContent='';try{await navigator.share({files:[im.b],title:'Mi cielo',text:'Mira el tuyo en https://cielovedico.com/'})}catch(e){if(e.name!=='AbortError')n.textContent='No se pudo compartir. Descárgala y envíala desde tus fotos.'}}}
+// «Tu carta en conjunto»: cruza signo, casa, fuerza, compañía, miradas y etapas. Va dentro de pagina-carta.js, delante de mi-carta.js (arma.py). Textos: textos_conjunto.txt (LM.cj)
+// Elecciones nuestras: los pesos de fuerzaDe(), llamar «poca luz» a la Luna a menos de 36° del Sol y «mucha» a más de 120°, y qué etapas se nombran. No cambian el cálculo de la carta.
+const CJO=['sol','marte','mercurio','jupiter','venus','saturno','rahu','ketu'],CJS=['luna','marte','mercurio','jupiter','venus','saturno','rahu','ketu'],CJ7=['sol','luna','marte','mercurio','jupiter','venus','saturno'];
+const fMes=ms=>new Date(ms).toLocaleDateString('es',{month:'long',year:'numeric'}),delA=k=>k==='sol'?'del Sol':'de '+ar(k),conPunto=s=>fin(s)+'.';
+const sepSol=c=>{const d=abs(c.s.luna*30+c.g.luna-c.s.sol*30-c.g.sol)%360;return min(d,360-d)},luzDe=c=>{const d=sepSol(c);return d<36?0:d>120?2:1};
+function fuerzaDe(c,k){const e=c.estado(k),h=c.L==null?0:c.casa(k);let p={exaltado:2,moolatrikona:1.5,propio:1.5,amigo:.5,enemigo:-.5,caido:-2}[e]||0;
+ if(k!=='jupiter'&&(c.mira('jupiter',k)||c.junto('jupiter',k)))p+=.5;if([1,4,5,7,9,10].includes(h))p+=.5;if([6,8,12].includes(h)&&!(h===6&&['sol','marte','saturno'].includes(k)))p-=.5;
+ if(k==='luna'){if(!luzDe(c))p-=.5}else if(k!=='sol'&&c.quema(k))p-=1;if(c.re[k])p+=.5;if(c.navamsa(k)===c.s[k]&&e!=='caido')p+=.5;return p}
+// lista de tramos (período y subperíodo) de toda la vida
+const tramosDe=()=>CARTA.dasas(lon0.luna,est.ms).flatMap(d=>CARTA.antar(d).map(a=>({M:d.k,A:a.k,de:a.de,a:a.hasta,H:d.hasta})));
+// cuándo se nota más un astro: ahora, los próximos diez años y un tramo ya vivido para comparar
+function cuandoDe(c,k,T,tx,S){const h=Date.now(),R=[],i=T?T.findIndex(x=>h>=x.de&&h<x.a):-1,to=['jupiter','saturno'].filter(q=>q!==k&&(c.junto(q,k)||c.mira(q,k)));
+ if(i>=0){const y=T[i];if(y.A===k||y.M===k)R.push(y.A===k?`Ahora, hasta ${fMes(y.a)}, vives un tramo ${delA(k)}: ${tx(k)}.`:`Ahora vives la etapa larga ${delA(k)}, hasta ${fMes(y.H)}: ${tx(k)}.`);else if(k==='luna')R.push(`Hasta ${fMes(y.a)}, el foco está en ${LM.corto[c.casa(y.A)-1]}.`);
+  for(const x of T.slice(i+1).filter(x=>x.de<h+10*31557e6&&(x.A===k||to.includes(x.A))).slice(0,2)){const s2=tx(x.A);R.push(`De ${fMes(x.de)} a ${fMes(x.a)}, ${s2.startsWith(NOM[x.A])?s2:`en el tramo ${delA(x.A)}, ${s2}`}.`)}
+  const p=T.slice(0,i).filter(x=>x.A===k&&x.de>est.ms+14*31557e6).at(-1);if(p)R.push(`Para comparar: entre ${fMes(p.de)} y ${fMes(p.a)} ya viviste un tramo ${delA(k)}. Recuerda qué se movió entonces.`)}
+ if(S?.ahora)R.push(`Hasta ${fMes(S.ahora.hasta)}, Saturno pasa cerca de tu Luna (Sade Sati): conviene cargar con menos.`);else if(S?.prox&&S.prox.de<h+10*31557e6)R.push(`Desde ${fMes(S.prox.de)}, Saturno pasará cerca de tu Luna (Sade Sati): conviene cargar con menos.`);
+ return R}
+const listaCJ=(t,R)=>R.length?[el('p',{className:'cj-c'},el('b',{},t)),el('ul',{className:'cj-l'},...R.map(x=>el('li',{},x)))]:[];
+const blq=(t,x)=>x?el('p',{},el('b',{},t+' '),x):null;
+// los siete pasos de cada lectura: S es la línea del signo; H, la de la casa (o nada, sin hora)
+const pasosCJ=(t,S,H,q)=>art(t,el('p',{className:'di'},el('b',{},S[0]+(H?', '+H[0]:'')+'. '),S[1]+(H?', y '+H[1]:'')+'.'),blq('Por qué lo decimos.',q.por),blq('Cómo se puede notar.',[H?.[2],q.nota||S[2]].filter(Boolean).join(' ')),blq('Lo que se te da bien.',[conPunto(S[3]),q.bien].filter(Boolean).join(' ')),blq('Lo que te cuesta.',conPunto(S[4])+(H?` También, ${conPunto(H[3])}`:'')),blq('Qué puedes hacer.',S[5]+(H?' '+H[4]:'')),...listaCJ('Cuándo se nota más.',q.cu));
+const enSig=(c,k)=>{const e=c.estado(k),z=SIG[c.s[k]];return e==='exaltado'?`${z}, donde mejor rinde`:e==='propio'||e==='moolatrikona'?`${z}, su propio signo`:z};
+const enCasa=(c,k)=>`en tu casa ${c.casa(k)}, la de ${LM.corto[c.casa(k)-1]}`;
+// quien mira: «La miran Júpiter y Saturno: Júpiter da esperanza; Saturno, aguante»
+const miranCJ=(q,V,pr)=>q.length?`${pr} ${q.length>1?'miran':'mira'} ${une(q.map(ar))}: ${q.map((k,i)=>`${i?ar(k):q.length>1?ar(k)+' da':'da'}${i?',':''} ${V(k)}`).join('; ')}.`:'';
+
+function unida(c,con,mud=[]){const J=LM.cj,hay=c.L!=null,cs=k=>c.casa(k),o=[],T=con?tramosDe():null,h=Date.now(),y=T?.find(x=>h>=x.de&&h<x.a),I9=k=>PAR9.indexOf(k),tx=t=>k=>J[t][I9(k)];
+ const S=mud.includes('Luna')?null:momentoDe(c,con,h),F=CJ7.map(k=>[k,fuerzaDe(c,k)]),rk=k=>FUE.includes(c.estado(k))?1:0,fu=F.filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]||rk(b[0])-rk(a[0])).slice(0,3),de=[...F].sort((a,b)=>a[1]-b[1]).filter(x=>!fu.includes(x)).filter((x,i)=>i===0||(i===1&&x[1]<0)),re=['mercurio','venus','marte','jupiter','saturno'].filter(k=>c.re[k]);
+ const cc=hay?[...Array(12)].map((_,i)=>[i+1,c.ocupa(i+1)]).filter(x=>x[1].length>=2).sort((a,b)=>b[1].length-a[1].length).slice(0,2):[],trae=(n,K)=>[...new Set(K.flatMap(k=>c.rige(k)))].filter(x=>x!==n);
+ const etapa=k=>[...new Set([cs(k),...c.rige(k)])];
+ // en pocas palabras
+ {const r=[];r.push(hay?J.EE[(c.L%4)*4+c.s.luna%4]:`${J.LS[c.s.luna][1]}.`);
+  if(cc.length){const[n,K]=cc[0],t=trae(n,K);r.push(`El centro de tu carta es la casa ${n}, la de ${LM.corto[n-1]}: ahí se juntan ${une(K.map(ar))}${t.length?`, y con ellos se mueve${t.length>1?'n':''} también ${une(t.map(x=>LM.corto[x-1]))}`:''}.`)}
+  if(fu.length)r.push(`Cuentas sobre todo con ${ar(fu[0][0])}: ${min1(J.FU[CJ7.indexOf(fu[0][0])][0])}`);
+  r.push(`Lo que más trabajo te pide es ${LM.objc[de[0][0]]}. ${J.DE[CJ7.indexOf(de[0][0])][0]}`);
+  if(y)r.push(`La etapa que vives, la ${delA(y.M)}, pide ${J.DP[I9(y.M)][0]}.`);
+  o.push(el('article',{className:'un uno'},el('h3',{},'En pocas palabras'),el('p',{className:'di'},r.join(' '))))}
+ // cómo te muestras
+ if(hay){const g=c.senor(1),e=c.estado(g),n=cs(g),en=PAR9.filter(k=>cs(k)===1),otros=en.filter(k=>k!==g),mi=CJ7.filter(k=>cs(k)!==1&&c.miraS(k,c.L)),i=(FUE.includes(e)?0:DEB.includes(e)?2:1)*3+([6,8,12].includes(n)?2:[1,4,5,7,9,10].includes(n)?0:1);
+  o.push(pasosCJ(`Cómo te muestras: ascendente en ${SIG[c.L]}`,J.AS[c.L],J.AH[n-1],{por:`Tu ascendente está en ${SIG[c.L]}. Lo guía ${ar(g)}, que está en ${enSig(c,g)}, ${n===1?'en tu misma casa 1':enCasa(c,g)}. ${J.AF[i]}${otros.length?` En tu casa 1 ${otros.length>1?'están':'está'} también ${une(otros.map(ar))}.`:''}`,
+   nota:en.length?J.AX[I9(en[0])][0]:null,bien:miranCJ(mi.slice(0,3),k=>J.AX[I9(k)][1],'Te'),cu:cuandoDe(c,g,T,tx('AT'))}))}
+ // la Luna y el Sol
+ const luz=(k,OR,X)=>{const ju=OR.filter(q=>c.junto(q,k)).sort((a,b)=>abs(c.g[a]-c.g[k])-abs(c.g[b]-c.g[k])),mi=OR.filter(q=>!c.junto(q,k)&&c.mira(q,k)),V=q=>J[X][OR.indexOf(q)];return{ju,mi,V}};
+ {const k='luna',e=c.estado(k),{ju,mi,V}=luz(k,CJO,'LX'),f=J.LF[(FUE.includes(e)?0:e==='caido'?2:1)*3+luzDe(c)],nl=LM.nak[c.nak(k)],w=ju.map(q=>J.LP[CJO.indexOf(q)]),f1=e==='caido'?`Tu Luna está en ${SIG[c.s.luna]}: ${f}`:FUE.includes(e)?`Tu Luna está en ${enSig(c,k)}: ${f}`:`Tu Luna está en ${SIG[c.s.luna]}, y ${f}`;
+  o.push(pasosCJ(`Tu mundo emocional: Luna en ${SIG[c.s.luna]}, en ${nl.nombre}`,J.LS[c.s.luna],hay?J.LH[cs(k)-1]:null,{por:`${f1}${hay?` Está ${enCasa(c,k)}${ju.length?`, junto a ${une(ju.map(ar))}`:''}.`:ju.length?` Va junto a ${une(ju.map(ar))}.`:''}${ju.length?` Por eso ${une(['emoción',...w])} se encienden a la vez.`:''}`,
+   nota:ju.length?ju.slice(0,2).map(q=>V(q)[0]).join(' '):null,bien:`${miranCJ(mi,q=>V(q)[1],'A tu Luna la')} Tu estrella, ${nl.nombre}, suma ${min1(fin(nl.don))}.`.trim(),cu:cuandoDe(c,k,T,tx('LT'),S)}))}
+ {const k='sol',e=c.estado(k),{ju,mi,V}=luz(k,CJS,'SX'),i=FUE.includes(e)?0:e==='amigo'?1:e==='caido'?3:2,ak=hay&&c.karakas()[0][0]==='sol';
+  o.push(pasosCJ(`Lo que te mueve: Sol en ${SIG[c.s.sol]}`,J.SS[c.s.sol],hay?J.SH[cs(k)-1]:null,{por:`El Sol habla de tu propósito y tu confianza, y está en ${enSig(c,k)}. ${J.SF[i]}${hay?` Está ${enCasa(c,k)}${ju.length?`, junto a ${une(ju.map(ar))}`:''}.`:ju.length?` Va junto a ${une(ju.map(ar))}.`:''}${ak?' Además es el astro que más ha avanzado en su signo, el que los textos unen al alma: este tema pesa más que otros en tu vida.':''}`,
+   nota:ju.length?ju.slice(0,2).map(q=>V(q)[0]).join(' '):null,bien:miranCJ(mi,q=>V(q)[1],'A tu Sol lo'),cu:cuandoDe(c,k,T,tx('ST'))}))}
+ // dónde se concentra tu energía
+ if(cc.length)o.push(art('Dónde se concentra tu energía',...cc.flatMap(([n,K])=>{const Q=J.CE[n-1],t=trae(n,K),g=c.senor(n),ju=cs('jupiter')!==n&&c.miraS('jupiter',(c.L+n-1)%12);return[el('p',{className:'di'},el('b',{},`Casa ${n}, la de ${LM.corto[n-1]}. `),Q[0]),
+  blq('Por qué lo decimos.',`Ahí están ${une(K.map(ar))}.${t.length?` Cada astro trae lo que rige: aquí se juega${t.length>1?'n':''} también ${une(t.map(x=>LM.corto[x-1]))}.`:''} ${K.includes(g)?`${Ar(g)} guía esa casa y vive en ella: es quien lleva la voz.`:`Esa casa la guía ${ar(g)}, que está ${enCasa(c,g)}: lo que pase ahí influye aquí.`}${ju?` Júpiter la mira desde tu casa ${cs('jupiter')} y trae ayuda.`:''}`),blq('Te da',conPunto(Q[1])),blq('Lo que te cuesta.',conPunto(mayus(Q[2]))),blq('Qué puedes hacer.',Q[3])]})));
+ // fuerzas y trabajo pendiente
+ const ast=(k,Q)=>{const e=c.estado(k),R=[];if(e&&e!=='neutro')R.push(k==='luna'&&!luzDe(c)&&FUE.includes(e)?'Está en su mejor terreno, pero con poca luz: esta fuerza necesita descanso.':LM.dignidad[e]);if(k!=='jupiter'&&(c.mira('jupiter',k)||c.junto('jupiter',k)))R.push(`Júpiter ${k==='luna'?'la':'lo'} acompaña.`);if(k!=='sol'&&k!=='luna'&&c.quema(k))R.push('Está muy cerca del Sol: se nota más por dentro que por fuera.');if(c.re[k])R.push('Va retrógrado: su fuerza madura hacia dentro.');
+   return[el('p',{className:'di'},el('b',{},`${Ar(k)} en ${SIG[c.s[k]]}${hay?', casa '+cs(k):''}. `),Q[0]),blq('Por qué lo decimos.',[...R,hay&&c.rige(k).length?`Guía ${arA(c.rige(k))}: ahí se nota más.`:''].filter(Boolean).join(' ')||`Habla de ${LM.obj[k]}.`),blq('Qué puedes hacer.',Q[1])]};
+ const Y=c.yogas.filter(y=>YO[y.id]);if(fu.length||Y.length)o.push(art('Tus fuerzas',...fu.flatMap(([k])=>ast(k,J.FU[CJ7.indexOf(k)])),Y.length?`En tu carta se ${Y.length===1?'forma':'forman'} además ${Y.length} ${Y.length===1?'yoga':'yogas'}, combinaciones que los textos nombran. Están explicadas en «Yogas».`:null));
+ o.push(art('Lo que más trabajo te pide',de[0][1]>=0?'En tu carta no hay ningún astro en apuros. Este es el que más se beneficia de tu atención:':null,...de.flatMap(([k])=>{const r=c.yogas.some(y=>y.id==='nicabhanga'&&y.planeta===k);return[...ast(k,J.DE[CJ7.indexOf(k)]),r?blq('La buena noticia.','Otro astro lo rescata, según los textos (nīcabhaṅga): lo que al principio cuesta puede volverse de lo mejor que sabes hacer.'):null]})));
+ if(re.length)o.push(art('Lo que madura con el tiempo: planetas retrógrados',LM.retro.general,...re.map(k=>blq(`${NOM[k]}.`,LM.retro[k]))));
+ // Rāhu y Ketu
+ if(hay){const r=cs('rahu'),Q=J.EJ[r-1],g=CARTA.SR[c.s.rahu],i=T?T.findIndex(x=>h>=x.de&&h<x.a):-1,N=i<0?[]:T.slice(i).filter(x=>(x.A==='rahu'||x.A==='ketu')&&x.de<h+12*31557e6).slice(0,2);
+  o.push(art(`El eje de tu camino: Rāhu en la casa ${r}, Ketu en la ${cs('ketu')}`,el('p',{className:'di'},el('b',{},Q[0]+'. '),Q[1]),blq('Por qué lo decimos.',`Rāhu, lo que te llama, está ${enCasa(c,'rahu')}. Ketu, lo que ya traes, está enfrente, ${enCasa(c,'ketu')}. El signo de Rāhu lo guía ${ar(g)}, que está ${cs(g)===r?'en esa misma casa: el tema se siente con fuerza':`${enCasa(c,g)}: por ahí suele llegarte lo nuevo`}.`),blq('Lo que ya traes.',Q[2]),blq('Lo que te cuesta.',conPunto(Q[3])),blq('Qué puedes hacer.',Q[4]),
+   ...listaCJ('Cuándo se nota más.',N.map(x=>x.de<h?`Ahora mismo, hasta ${fMes(x.a)}, en el tramo ${delA(x.A)}.`:`De ${fMes(x.de)} a ${fMes(x.a)}, en el tramo ${delA(x.A)}.`))))}
+ // la etapa que vives
+ if(y){const D=J.DP[I9(y.M)],i=T.indexOf(y),mu=k=>une(etapa(k).map(n=>LM.corto[n-1]));
+  o.push(art(`La etapa que vives: período ${delA(y.M)}`,el('p',{className:'di'},el('b',{},`Una etapa que pide ${D[0]}. `),LM.dasa[y.M]),blq('Por qué lo decimos.',`${Ar(y.M)} está ${enCasa(c,y.M)}${c.rige(y.M).length?`, y guía ${arA(c.rige(y.M))}`:''}. Por eso, hasta ${fMes(y.H)}, se mueve${etapa(y.M).length>1||/^tus/.test(mu(y.M))?'n':''} sobre todo ${mu(y.M)}.`),
+   blq(`Ahora, hasta ${fMes(y.a)}.`,y.A===y.M?'Vives el tramo propio de este astro: su tema se nota entero.':`Dentro de ella vives un tramo ${delA(y.A)}, que toca ${mu(y.A)}. ${LM.antar[y.A]}`),c.re[y.M]&&!['rahu','ketu'].includes(y.M)?`${NOM[y.M]} va retrógrado en tu carta: su período puede pedir más de ti, y también dar mucho.`:null,blq('Qué puedes hacer.',D[1]),
+   ...listaCJ('Lo que viene.',T.slice(i+1,i+4).map(x=>`Desde ${fMes(x.de)}, tramo ${delA(x.A)}${x.M!==y.M?`, ya en el período ${delA(x.M)}`:''}: toca ${mu(x.A)}.`)),LM.dasa.general))}
+ return o}
 // «Mi carta»: la carta natal, los yogas y lo que dicen los textos. Va detrás del principio de pagina.js (ciudades, fecha y hora), que arma.py pone delante.
 const X=LECTURAS,NOM=Object.fromEntries(AST.map(([k,n])=>[k,n])),COL=Object.fromEntries(AST.map(([k,,c])=>[k,c])),COR={sol:'So',luna:'Lu',mercurio:'Me',venus:'Ve',marte:'Ma',jupiter:'Jú',saturno:'Sa',rahu:'Rā',ketu:'Ke'};
 const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k in e?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h.filter(x=>x!=null&&x!=='').map(x=>typeof x==='string'?x.replace(/(^|\s)(de|a) el (?=\S)/g,(m,p,q)=>`${p}${q==='de'?'del':'al'} `):x));return e},ref=r=>el('span',{className:'ref'},r),une=a=>a.length<2?a[0]||'':a.slice(0,-1).join(', ')+' y '+a[a.length-1];
@@ -1406,7 +1474,7 @@ function dibujo(c){const g=s('svg',{viewBox:'0 0 360 440',role:'img','aria-label
  return g}
 
 const donde=(c,k)=>`${NOM[k]} en ${SIG[c.s[k]]}`+(c.L!=null?`, casa ${c.casa(k)}`:'');
-function tarjeta(c,y){const o=YO[y.id],[tema,tx,con]=LM.yoga[y.id],h=el('article',{className:'yo'}),
+function tarjeta(c,y){const o=YO[y.id],[tema,tx,con]=LM.yoga[y.id==='adhama'&&c.s.sol===c.s.luna?'adhama_junto':y.id],h=el('article',{className:'yo'}),
  tit=y.planeta?`${o.nombre}: ${NOM[y.planeta]}`:y.casas?`${o.nombre}: casas ${y.casas[0]} y ${y.casas[1]}`:o.nombre,
  ca=y.casas||(c.L!=null&&y.quien.length<7?[...new Set(y.quien.map(k=>c.casa(k)))].slice(0,3):[]),
  porque=y.quien.length>=7?'por cómo se reparten los siete planetas.':une((y.pares?y.pares.map(p=>p.map(k=>NOM[k]).join(' con ')):y.quien.map(k=>donde(c,k))))+'.';
@@ -1426,29 +1494,7 @@ const ELN=['fuego','tierra','aire','agua'],tema=n=>LM.casa[n-1].split(':')[0].to
 const art=(t,...p)=>el('article',{className:'un'},el('h3',{},t),...p.filter(Boolean).map(x=>typeof x==='string'?el('p',{},x):x));
 const ant=(...h)=>{h=h.filter(Boolean);return h.length?el('details',{className:'ant'},el('summary',{},'Lo que decían los textos antiguos'),...h):null};
 const FUE=['exaltado','moolatrikona','propio'],DEB=['caido','enemigo'];
-function unida(c,con){const o=[],P=['sol','luna','marte','mercurio','jupiter','venus','saturno'],cs=k=>c.casa(k),N=k=>LM.nak[c.nak(k)],hay=c.L!=null;
- // elemento que domina (ascendente y siete planetas)
- const cu=[0,0,0,0];for(const k of P)cu[c.s[k]%4]++;if(hay)cu[c.L%4]++;const em=cu.indexOf(Math.max(...cu)),em2=cu.filter(x=>x===cu[em]).length>1;
- const fu=P.filter(k=>FUE.includes(c.estado(k))),de=P.filter(k=>DEB.includes(c.estado(k))),qu=P.filter(k=>c.quema(k)),re=['mercurio','venus','marte','jupiter','saturno'].filter(k=>c.re[k]);
- const cc=hay?[...Array(12)].map((_,i)=>i+1).map(n=>[n,c.ocupa(n)]).filter(x=>x[1].length>=2).sort((a,b)=>b[1].length-a[1].length):[];
- const hoy=Date.now(),da=con?CARTA.dasas(lon0.luna,est.ms).find(d=>hoy>=d.de&&hoy<d.hasta):null,nl=N('luna');
- // en pocas palabras
- const r=[];if(hay)r.push(`Te muestras ${LM.signo[c.L]} (ascendente en ${SIG[c.L]}).`);r.push(`Por dentro sientes ${LM.signo[c.s.luna]}: tu Luna en ${nl.nombre} aporta ${min1(fin(nl.don))}.`);
- r.push(`El Sol, tu propósito, se expresa ${LM.signo[c.s.sol]}${hay?`, en la casa de ${tema(cs('sol'))}`:''}.`);
- if(!em2)r.push(LM.elem[ELN[em]]);if(cc.length)r.push(`Mucha de tu energía va a ${cc.slice(0,2).map(([n])=>tema(n)).join(' y a ')}.`);
- if(fu.length)r.push(`Tu mayor fuerza está en ${une(fu.map(ar))}.`);if(da)r.push(`Ahora vives el período de ${ar(da.k)}.`.replace('de el ','del '));
- o.push(el('article',{className:'un uno'},el('h3',{},'En pocas palabras'),el('p',{className:'di'},r.join(' '))));
- if(hay){const s=c.senor(1),e1=AST.map(([k])=>k).filter(k=>cs(k)===1);
-  o.push(art(`Cómo te muestras: ascendente en ${SIG[c.L]}`,LM.asc[c.L],`Su planeta guía, ${ar(s)}, está en la casa ${cs(s)}, la de ${tema(cs(s))}: ${min1(LM.regente_asc[cs(s)-1])}`,e1.length?el('p',{},`En tu casa 1 está${e1.length>1?'n':''} ${une(e1.map(ar))}. `,...e1.map(k=>`${NOM[k]}: ${min1(LM.en_casa[k][0])} `)):null))}
- o.push(art(`Tu mundo emocional: Luna en ${SIG[c.s.luna]}, en ${nl.nombre}`,nl.luna,`${nl.nombre} (${fin(nl.deidad)}): ${nl.esencia}`,hay?`En la casa ${cs('luna')}: ${LM.en_casa.luna[cs('luna')-1]}`:null,LM.paksha[c.tithi.crece?'crece':'mengua']));
- const ns=N('sol');o.push(art(`Lo que te mueve: Sol en ${SIG[c.s.sol]}`,`${LM.planeta.sol.esencia}`,hay?`En la casa ${cs('sol')}: ${LM.en_casa.sol[cs('sol')-1]}`:null,`En ${ns.nombre}: ${ns.esencia}`));
- if(cc.length||!em2)o.push(art('Dónde se concentra tu energía',!em2?LM.elem[ELN[em]]:null,...cc.slice(0,3).map(([n,k])=>`Casa ${n}, ${tema(n)}, con ${une(k.map(ar))}: ${LM.casa[n-1].split(':').slice(1).join(':').trim()}`)));
- const y=c.yogas.filter(y=>YO[y.id]);if(fu.length||y.length)o.push(art('Tus fuerzas',...fu.map(k=>`${Ar(k)} en ${SIG[c.s[k]]}: ${min1(LM.planeta[k].don)} ${LM.dignidad[c.estado(k)]}`),y.length?`Se forman ${y.length} ${y.length===1?'yoga':'yogas'}, entre ellos ${une(y.slice(0,4).map(y=>YO[y.id].nombre))}: los ves más abajo.`:null));
- if(de.length||qu.length)o.push(art('Lo que conviene cuidar',...de.map(k=>`${Ar(k)} en ${SIG[c.s[k]]}: ${min1(LM.planeta[k].reto)} ${LM.dignidad[c.estado(k)]}`),...qu.map(k=>`${Ar(k)} ${LM.combusto}`)));
- if(re.length)o.push(art('Lo que madura con el tiempo: planetas retrógrados',LM.retro.general,...re.map(k=>`${NOM[k]} retrógrado: ${min1(LM.retro[k])}`)));
- if(hay)o.push(art(`El eje del destino: Rāhu en la casa ${cs('rahu')}, Ketu en la ${cs('ketu')}`,LM.nodos,`Rāhu, lo que toca desarrollar (${tema(cs('rahu'))}): ${LM.en_casa.rahu[cs('rahu')-1]}`,`Ketu, lo ya aprendido (${tema(cs('ketu'))}): ${LM.en_casa.ketu[cs('ketu')-1]}`));
- const sa=da&&CARTA.antar(da).find(z=>hoy>=z.de&&hoy<z.hasta);if(da)o.push(art(`La etapa que vives: período de ${ar(da.k)}`.replace('de el ','del '),LM.dasa[da.k],sa?`Dentro de él estás en el subperíodo ${sa.k==='sol'?'del Sol':'de '+ar(sa.k)}, hasta ${new Date(sa.hasta).toLocaleDateString('es',{month:'long',year:'numeric'})}. ${LM.antar[sa.k]}`:null,hay?`${Ar(da.k)} está en tu casa ${cs(da.k)}, la de ${tema(cs(da.k))}: lo de esa casa se vuelve protagonista.`:null,c.re[da.k]&&!['rahu','ketu'].includes(da.k)?LM.retro.dasa:null,LM.dasa.general));
- return o}
+// la función unida() está en conjunto.js
 const par=(t,x)=>x?el('p',{},el('b',{},t+' '),x):null,K7=CARTA.P7;
 // aspectos de un planeta: con quién va, qué casas mira y quién lo mira. Textos: textos_regentes.txt (@M) y textos_miran.txt
 function aspectos(c,k){const r=[],j=P9O.filter(x=>c.junto(k,x)),q=K7O.filter(x=>c.mira(x,k)),I=P9O.indexOf(k);
@@ -1659,7 +1705,7 @@ function pinta(){const jd=CIELO.deFecha(est.ms),lon={},con=!window.Datos?.mio||D
  $('#lista').replaceChildren(...(con?[['asc']]:[]).concat(AST,P3.map(k=>[k])).map(([k])=>{const l=k==='asc'?q.asc:c.x[k]?c.x[k].l:lon[k],n=floor(l/(40/3));return el('tr',{},el('td',{},k==='asc'?'Ascendente':NOM[k],...(k!=='asc'&&esR(c,k)?[' ',marR()]:[])),el('td',{},icoH(floor(l/30)),SIG[floor(l/30)]+' '+grad(l%30)),el('td',{},NAKS[n].n+' '+(floor(l*.3)%4+1)),el('td',{},k==='asc'?'1':c.L==null?'—':String(casaT(c,k))))}));
  {const h=huso().min,a=Math.abs(round(h));$('#par').textContent=`Calculada para ${est.c.n}, ${pais(est.c.p)}${con?`, ${Datos.mio.hora}, hora UTC${h<0?'−':'+'}${floor(a/60)}${a%60?':'+dos(a%60):''}`:', sin hora conocida'}.`;const t=con?limite():'';$('#lim').textContent=t;$('#lim').hidden=!t}
  for(const i of['karakas','aKa','arudhas','aAr','lagnas','aLa','sig'])$('#'+i).hidden=!con;$('#kaL').replaceChildren(...con?karakas(c):[]);$('#arL').replaceChildren(...con?arudhas(c):[]);$('#laL').replaceChildren(...con?lagnas(c):[]);$('#siL').replaceChildren(...con?glosario(c):[]);
- $('#unL').replaceChildren(...unida(c,con));
+ $('#unL').replaceChildren(...unida(c,con,mud));
  // yogas
  const G=GRU.map(([g,t])=>[t,c.yogas.filter(y=>YO[y.id]&&YO[y.id].grupo===g)]).filter(x=>x[1].length),n=c.yogas.length;$('#yoN').textContent=`En tu carta se forman ${n} ${n===1?'yoga':'yogas'} de los ${X.yogas.length} que buscamos.`+(con?'':' Sin la hora solo se pueden mirar los que dependen de la Luna y del Sol.')+(mud.length?` Ese día ${mud.length>1?'cambiaron':'cambió'} de signo ${une(mud)}: lo que dependa de ${mud.length>1?'ellos':'ese astro'} puede variar.`:'');
  $('#yoL').replaceChildren(...G.map(([t,a])=>el('section',{},el('h3',{},t),el('div',{className:'rej'},...a.map(y=>tarjeta(c,y))))));const ya=new Set(c.yogas.map(y=>y.id));$('#yoX').textContent=X.yogas.filter(y=>!ya.has(y.id)&&(con||!y.necesita_hora)&&!(y.id==='kesari'&&ya.has('gajakesari'))).map(y=>y.nombre).join(', ')+'.';
