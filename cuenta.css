@@ -686,3 +686,8 @@ body{--bg:light-dark(oklch(.975 .012 290),oklch(.165 .045 280));--panel:light-da
 #carta #lista .li-a{display:inline-flex;align-items:center;min-height:44px;height:auto;padding:0 6px 0 0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--ink) 40%,transparent);text-underline-offset:4px;cursor:pointer}#carta #lista .li-a:hover{text-decoration-color:currentColor}#lista td{padding-block:0}#natal>h3{margin:36px 0 16px;font:600 32px/1.15 var(--f-tit)}#natal>#sig{margin-top:20px}
 .dv-a{margin:12px 0 20px}#carta .dv-a .nv-f p{margin:6px 0 0;line-height:1.5}#carta .dv-a .nv-f>p:first-child{margin:0 0 4px}
 #buI{scroll-margin-top:110px}
+/* .ab también es la caja de botones del plano (left, bottom, gap): sin esto, la tarjeta abierta se corría y tapaba el título */
+#carta .yo.ab{left:auto;bottom:auto;gap:0}#carta #yoL h3{line-height:1.3;margin:28px 0 14px}
+/* cada astro en la navāṃśa, con aspectos */
+.na-g{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}#carta .na-g .na-c{margin-bottom:0}#carta .na-g .na-l{margin:4px 0 0;padding-left:20px;line-height:1.5}#carta .na-g .na-l li{margin:0 0 4px}#carta .na-g .nv-f b{color:light-dark(color-mix(in oklab,var(--k) 34%,#10142e),color-mix(in oklab,var(--k) 58%,#fff))}
+.na-g>:last-child:nth-child(odd){grid-column:1/-1}
