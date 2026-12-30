@@ -693,3 +693,7 @@ body{--bg:light-dark(oklch(.975 .012 290),oklch(.165 .045 280));--panel:light-da
 .na-g>:last-child:nth-child(odd){grid-column:1/-1}
 /* cada planeta de la carta principal, con aspectos */
 #carta .ra-c{margin-bottom:2px}#carta .ra-l{max-width:72ch;margin:0 0 12px;padding-left:20px;line-height:1.55}#carta .ra-l li{margin:0 0 5px}#carta #plL .asp{margin:18px 0;padding:16px 20px 8px;border-radius:16px;border:1px solid color-mix(in oklab,var(--k,var(--ac)) 40%,transparent);background:color-mix(in oklab,var(--k,var(--ac)) 9%,var(--bg))}#carta #plL .asp h4{margin:0 0 10px;font-size:18px}#carta #plL :is(p,li)>b:first-child{color:light-dark(color-mix(in oklab,var(--k,var(--ac)) 34%,#10142e),color-mix(in oklab,var(--k,var(--ac)) 58%,#fff))}
+
+/* «Cómo te hablamos»: hombre, mujer o no decirlo (datos.js) */
+.trato{margin:16px 0 0}.trato .trT{margin:0 0 8px!important;font-size:15px!important;color:var(--ink)}#eleg .trato .fila{gap:0;margin:0 0 8px;padding:3px;border:1px solid var(--lin);border-radius:calc(var(--r1) + 3px)}#eleg .trato .fila button{height:auto;min-height:44px;padding:4px 6px;border:0;font-size:15px;line-height:1.2}#eleg .trato .er{margin:0}
+[data-pagina=carta] #mios .trato{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0}[data-pagina=carta] #mios .trato .trT{margin:0!important;font-size:var(--t0)!important}[data-pagina=carta] #mios .trato .fila{flex:0 1 330px;margin:0}[data-pagina=carta] #mios .trato .er{flex-basis:100%}
