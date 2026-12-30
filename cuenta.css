@@ -697,3 +697,7 @@ body{--bg:light-dark(oklch(.975 .012 290),oklch(.165 .045 280));--panel:light-da
 /* «Cómo te hablamos»: hombre, mujer o no decirlo (datos.js) */
 .trato{margin:16px 0 0}.trato .trT{margin:0 0 8px!important;font-size:15px!important;color:var(--ink)}#eleg .trato .fila{gap:0;margin:0 0 8px;padding:3px;border:1px solid var(--lin);border-radius:calc(var(--r1) + 3px)}#eleg .trato .fila button{height:auto;min-height:44px;padding:4px 6px;border:0;font-size:15px;line-height:1.2}#eleg .trato .er{margin:0}
 [data-pagina=carta] #mios .trato{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0}[data-pagina=carta] #mios .trato .trT{margin:0!important;font-size:var(--t0)!important}[data-pagina=carta] #mios .trato .fila{flex:0 1 330px;margin:0}[data-pagina=carta] #mios .trato .er{flex-basis:100%}
+/* Más relatos de cada estrella */
+#carta .rl{margin:20px 0 16px}#carta .rl h4{font-size:21px;font-weight:600;margin:0}
+#carta .rl h5{font-size:15px;font-weight:600;margin:12px 0 4px;line-height:1.4}#carta .rl p{margin-top:0;margin-bottom:4px}#carta .rl .po{font-size:14px;color:var(--sua)}
+#naks>.po{margin-top:16px;max-width:72ch}
