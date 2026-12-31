@@ -536,7 +536,7 @@ body{--bg:light-dark(oklch(.975 .012 290),oklch(.165 .045 280));--panel:light-da
 /* cabeza de cada ciudad y botón principal */
 .lg-t1{padding:22px}#carta #lugares .lg-h{align-items:start}#carta #lugares .lg-h h4{font-size:29px}#carta #lugares .lg-h .lg-nb{min-height:44px;margin:-6px 0 -8px;text-decoration-color:oklch(from var(--k) l c h/.7)}.lg-h .lg-no{background:radial-gradient(circle at 34% 28%,color-mix(in oklab,var(--k) 45%,#fff),var(--k) 65%)}#lugares .lg-h .chi{margin-top:3px}
 #carta #lugares .lg-ir{background:linear-gradient(95deg,oklch(.82 .14 75),oklch(.76 .14 25)) oklch(.79 .14 50);color:#2a0d1c;transition:box-shadow .2s,transform .2s}#carta #lugares .lg-ir:hover{box-shadow:0 6px 22px oklch(.76 .14 45/.45);transform:translateY(-1px)}#carta #lugares .lg-ir:active{transform:scale(.97)}
-#carta #lugares .lg-t1>.lg-tt{width:100%;margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in oklab,var(--ink) 14%,transparent)}
+#carta #lugares .lg-t1 .lg-tt{width:100%;margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in oklab,var(--ink) 14%,transparent)}
 /* barras con luz en la punta */
 .lg-me{height:14px;border-radius:99px;background:color-mix(in oklab,var(--ink) 14%,transparent)}.lg-me i{background:linear-gradient(90deg,oklch(from var(--c) calc(l*.72) c h),var(--c))}
 #lugares .lg-bv .ba{background:color-mix(in oklab,var(--ink) 13%,transparent)}#lugares .lg-bv .ba.f i{background:linear-gradient(90deg,oklch(from var(--c) calc(l*.75) c h),var(--c));box-shadow:0 0 12px oklch(from var(--c) l c h/.45)}#lugares .lg-bv .ba.c i{background:linear-gradient(270deg,oklch(from var(--c) calc(l*.75) c h),var(--c));box-shadow:0 0 12px oklch(from var(--c) l c h/.45)}
@@ -716,3 +716,8 @@ body{--bg:light-dark(oklch(.975 .012 290),oklch(.165 .045 280));--panel:light-da
 @media(prefers-reduced-motion:reduce){:is(#lista,#filas) td,:is(#lista,#filas) td:last-child::after{transition:none}}
 table:has(>:is(#lista,#filas)) th:last-child{padding-right:18px}#filas tr[data-k=saturno] i::before{inset:-12%}
 @media(max-width:480px){#filas td:last-child::after{margin-left:4px}table:has(>#filas) th:last-child{padding-right:11px}}
+/* «Leer más» de los textos largos (leeMas, en color.js) */
+.lm[hidden]{display:none}.lg-t1>.lm:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;width:100%}
+#carta .lm-b{display:inline-flex;align-items:center;gap:8px;height:auto;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:15px;font-weight:600;text-align:left;color:light-dark(color-mix(in oklab,var(--k,var(--ac)) 42%,#10142e),color-mix(in oklab,var(--k,var(--ac)) 72%,#fff));cursor:pointer}#carta .lm-b:hover{text-decoration:underline;text-underline-offset:4px}
+#carta .lm-b::after{content:"";width:7px;height:7px;flex:none;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}#carta .lm-b[aria-expanded=true]::after{rotate:225deg;margin-top:4px}
+.lg-g{align-items:start}
