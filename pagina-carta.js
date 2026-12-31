@@ -1670,6 +1670,25 @@ function lecProposito(c,con,mud=[]){const J=LM.pp,I9=k=>PAR9.indexOf(k),I7=k=>CJ
    blq('Para empezar algo con sentido.',`${va(Y)?`Este mismo tramo te acompaña, hasta ${fMes(y.a)}. ${mv(Y)}`:N?`El próximo tramo que habla de ello es el ${delA(N.A)}, de ${fMes(N.de)} a ${fMes(N.a)}. ${mv(N.A)}`:'En los próximos años ningún tramo habla de lleno de ello: guíate por tus ganas.'} No hace falta esperar: un estudio, una ayuda o una costumbre nueva se pueden empezar hoy.`),
    ...listaCJ('Lo que viene.',V.map(eti)),...listaCJ('Para comparar con lo que ya viviste.',P.map(eti)),'Una etapa no decide por ti ni mide cuánto has avanzado. Señala cuándo el tema pide más atención.'))}
  return o}
+// Dibujos de los nakṣatras. El símbolo, la deidad y el animal salen de las láminas simbolos-nak.jpg, deidades-nak.jpg y animales-nak.jpg (pruebas/recorta-*.js), 9 por 3, una casilla por estrella. El temperamento y el libro de los relatos son dibujos lisos hechos aquí. Va dentro de pagina-carta.js, delante de mi-carta.js (arma.py)
+const DN=(()=>{const O='#FFC857',W='#FFF3DC',R='#FF8A6B',G='#8EDB9A',A='#8FD0FF',V='#C9B3FF',M='#D79A66',S='#C9D1E6',P='#FFA9C6',T='#1D1740',p=(d,f=W)=>`<path d="${d}" fill="${f}"/>`,l=(d,f=W,w=3.5)=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,c=(x,y,r,f=W)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,e=(x,y,a,b,f=W)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,r=(x,y,w,h,q=0,f=W)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,m=s=>s+`<g transform="matrix(-1 0 0 1 64 0)">${s}</g>`,g=(t,s)=>`<g transform="${t}">${s}</g>`,ojos=(x=24,y=30,q=2.6)=>m(c(x,y,q,T)),
+ llama=(f=R,h=O)=>p('M33 6C36 18 50 24 50 40a18 18 0 0 1-36 0C14 31 20 27 22 19c4 3 6 6 6 10C33 24 35 16 33 6Z',f)+p('M33 30c1 6 8 9 8 16a9 9 0 0 1-18 0c0-6 6-8 10-16Z',h),
+ onda=(y,f=A)=>l(`M8 ${y}q6-7 12 0t12 0t12 0t12 0`,f,4),rayo=(x=0,y=0,k=1,f=O)=>g(`translate(${x} ${y}) scale(${k})`,p('M37 5L15 36h14l-5 23 25-33H34Z',f)),
+ persona=(x,y,k,f)=>g(`translate(${x} ${y}) scale(${k})`,c(0,-9,6.5,f)+p('M-11 14C-11 2-6-1 0-1S11 2 11 14Z',f));
+return{
+ // cabecera de los relatos
+ libro:p('M32 18C24 11 13 11 6 14V50C13 47 24 47 32 54C40 47 51 47 58 50V14C51 11 40 11 32 18Z',W)+l('M32 18V53',M,3)+l('M13 23Q20 22 26 25M13 31Q20 30 26 33M38 25Q44 22 51 23M38 33Q44 30 51 31',M,2.500)+c(32,9,4.500,O),
+ // temperamento
+ deva:`<ellipse cx="32" cy="9" rx="13" ry="4.500" fill="none" stroke="${O}" stroke-width="3.500"/>`+persona(32,37,1.500,W),
+ manushya:persona(32,35,1.600,A)+p('M32 53C22 46 26 38 32 43C38 38 42 46 32 53Z',R),
+ rakshasa:g('translate(9 -3) scale(.720)',llama())+p('M15 58C15 41 23 38 32 38S49 41 49 58Z',V)+c(32,28,9,V)
+}})(),
+// HEM: estrellas cuyo animal es hembra (Harness, «The Nakshatras»; Śravaṇa, por descarte: es la pareja de Pūrva Āṣāḍhā). ANS: nombre y frase de cada animal, macho y hembra, en el orden de ANIM
+HEM=new Set([2,4,5,6,10,12,13,16,21,22,23,25,26]),
+ANS=[['El caballo','La yegua'],['El elefante','La elefanta'],['El carnero','La oveja'],['La serpiente','La serpiente'],['El perro','El perro'],['El gato','La gata'],['La rata','La rata'],['El toro','La vaca','Es paciente y generoso'],['El búfalo','La búfala',,'Es fuerte y no le gusta que la apuren'],['El tigre','La tigresa',,'Es intensa y cuida su territorio'],['El ciervo','La cierva'],['El mono','La mona'],['La mangosta','La mangosta'],['El león','La leona']],
+animalN=n=>{const i=ANIM[n],h=HEM.has(n);return{d:simN(n,' nk-m'),nom:ANS[i][+h],sexo:h?'hembra':'macho',t:ANS[i][2+h]||mayus(LM.pr.AN[i][1])}},
+simN=(n,c='')=>{const d=el('span',{className:'nk-l'+c});d.setAttribute('aria-hidden','true');d.style.backgroundPosition=`${n%9/8*100}% ${(n/9|0)/2*100}%`;return d},
+dibN=k=>{const d=el('span',{className:'nk-d'});d.setAttribute('aria-hidden','true');d.innerHTML=`<svg viewBox="0 0 64 64">${DN[k]}</svg>`;return d};
 // «Mi carta»: la carta natal, los yogas y lo que dicen los textos. Va detrás del principio de pagina.js (ciudades, fecha y hora), que arma.py pone delante.
 const X=LECTURAS,NOM=Object.fromEntries(AST.map(([k,n])=>[k,n])),COL=Object.fromEntries(AST.map(([k,,c])=>[k,c])),COR={sol:'So',luna:'Lu',mercurio:'Me',venus:'Ve',marte:'Ma',jupiter:'Jú',saturno:'Sa',rahu:'Rā',ketu:'Ke'};
 const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k in e?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h.filter(x=>x!=null&&x!=='').map(x=>typeof x==='string'?x.replace(/(^|\s)(de|a) el (?=\S)/g,(m,p,q)=>`${p}${q==='de'?'del':'al'} `):x));return e},ref=r=>el('span',{className:'ref'},r),une=a=>a.length<2?a[0]||'':a.slice(0,-1).join(', ')+' y '+a[a.length-1];
@@ -1751,16 +1770,20 @@ const raNav=(c,n,k)=>{const y=n.s[k],e=k==='rahu'||k==='ketu'?null:n.paso(k);ret
 function raAsc(c,n){const g=c.senor(1),h=c.casa(g),en=PAR9.filter(k=>c.casa(k)===1),q=K7.filter(k=>c.miraS(k,c.L));return[par(`Lo guía ${ar(g)}.`,`Está en ${SIG[c.s[g]]}, en tu casa ${h}. ${h===1?'Está en la misma casa 1: tu manera de ser se nota mucho.':`Tu manera de ser se mueve a través de ${LM.corto[h-1]}.`}`),
   ...liR('Quién vive en tu casa 1:',en.map(k=>el('li',{},el('b',{},NOM[k]+': '),`trae a primera vista ${LM.obj[k]}.`))),...liR(`Quién mira tu casa 1:`,q.map(k=>el('li',{},LM.ca.M1[K7O.indexOf(k)]))),en.length+q.length?null:el('p',{},'Ningún planeta está en tu casa 1 ni la mira: manda su guía.'),
   el('p',{},el('b',{},'En tu navāṃśa: '),n.var('asc')?`también empieza en ${SIG[n.L]}. Lo que muestras y lo que eres por dentro van de la mano.`:`por dentro maduras ${LM.signo[n.L]} (${SIG[n.L]}).`,' Lo cuenta ',el('a',{href:'#navamsa'},'Tu navāṃśa'),'.')]}
-// los demás relatos de una estrella (textos_relatos.txt), a la vista dentro de su descripción
-const masR=n=>{const R=LM.rl[n];return R.length?el('div',{className:'rl'},el('h4',{},R.length>1?'Más relatos de esta estrella':'Otro relato de esta estrella'),...R.flatMap(([t,x,f])=>[el('h5',{},t),el('p',{},x),el('p',{className:'po'},`De dónde viene: ${f}.`)])):null};
+// lo importante de una estrella, en dibujos (dibujos-nak.js, simbolos-nak.jpg, deidades-nak.jpg y animales-nak.jpg): símbolo, deidad, regente, animal y temperamento
+const cortaN=(t,r)=>{const m=r.exec(t);return m?[t.slice(0,m.index),mayus(t.slice(m.index+m[0].length))]:[t.replace(/\.$/,''),'']};
+const fichasN=(n,a)=>{const f=(cl,d,t,b,x)=>el('li',{className:cl},d,el('div',{},el('small',{},t),el('b',{},b),x?el('p',{},x):null)),A=animalN(n),T=LM.pr.GA[{deva:0,manushya:1,rakshasa:2}[a.naturaleza]],P=POR[NAKS[n].r];
+ return el('ul',{className:'nk'},f('nk-s',simN(n),'Símbolo',...cortaN(a.simbolo,n===11?/, /:/: /)),f('nk-e',simN(n,' nk-g'),'Deidad',...cortaN(a.deidad,/, /)),f('nk-r',el('span',{className:'nk-d'},orbe(P)),'Astro que la rige',NOM[P],'Habla de '+LM.obj[P]+'.'),f('nk-a',A.d,'Animal, '+A.sexo,A.nom,A.t+'.'),f('nk-t',dibN(a.naturaleza),'Temperamento',mayus(T[1]),mayus(T[2])+'.'))};
+// la mitología, en su propia tarjeta: el relato de siempre y los demás (textos_relatos.txt)
+const relatosN=(n,a)=>{const R=LM.rl[n];return el('div',{className:'rl'},el('div',{className:'rl-h'},dibN('libro'),el('h4',{},R.length?'Sus relatos':'Su relato',el('small',{},'La mitología de esta estrella'))),el('div',{className:'rl-u'},el('p',{},a.relato),par('Qué enseña hoy:',a.ensena)),...R.map(([t,x,f])=>el('div',{className:'rl-u'},el('h5',{},t),el('p',{},x),el('p',{className:'po'},`De dónde viene: ${f}.`))))};
 // nakṣatras: los de la Luna, el ascendente, el Sol y los demás, juntando los que comparten estrella
 function naksatras(c,lon,asc){const l={...lon};if(asc!=null)l.asc=asc;const or=['luna','asc','sol','mercurio','venus','marte','jupiter','saturno','rahu','ketu'].filter(k=>l[k]!=null),g=new Map();
  for(const k of or){const n=floor(v(l[k])/(40/3));g.has(n)?g.get(n).push(k):g.set(n,[k])}const nm=k=>k==='asc'?'Ascendente':NOM[k],ob=k=>k==='asc'?LM.casas[0].a:LM.obj[k];
  return[...g].map(([n,ks],i)=>{const a=LM.nak[n],x=el('details',{},el('summary',{},el('b',{},a.nombre),' · '+une(ks.map(nm)),el('small',{},a.lema)),
   ...ks.map(k=>{const p=floor(v(l[k])/(10/3)),s=p%12;return el('p',{className:'di'},`${k==='asc'?'Tu ascendente':k==='luna'?'Tu Luna':'Tu '+NOM[k]} está aquí, en el pada ${p%4+1}: lo propio de esta estrella tiñe ${ob(k)}. Ese cuarto le suma un matiz de ${SIG[s]}: ${LM.signo[s]}.`)}),
-  el('p',{className:'pal'},a.palabras.join(' · ')),par('Cómo se nota en ti:',a.persona),ks.includes('luna')?par('En tus emociones:',a.luna):null,par('En tus vínculos:',a.vinculos),par('En lo que haces:',a.trabajo),
-  par('Su símbolo:',a.simbolo),par('Su deidad:',a.deidad),par('El relato:',a.relato),par('Qué enseña hoy:',a.ensena),masR(n),par('Lo que conviene cuidar:',a.cuidar),par('Para cultivarla:',a.practica),
-  el('p',{className:'po'},`Regente: ${NAKS[n].r}.`+(a.textos.length?` Textos antiguos que cita el libro para esta estrella: ${a.textos.join('; ')}.`:'')));x.open=i===0;return x})}
+  el('p',{className:'pal'},a.palabras.join(' · ')),fichasN(n,a),par('Cómo se nota en ti:',a.persona),ks.includes('luna')?par('En tus emociones:',a.luna):null,par('En tus vínculos:',a.vinculos),par('En lo que haces:',a.trabajo),
+  par('Lo que conviene cuidar:',a.cuidar),par('Para cultivarla:',a.practica),relatosN(n,a),
+  el('p',{className:'po'},(a.textos.length?`Textos antiguos que cita el libro para esta estrella: ${a.textos.join('; ')}.`:'')));x.open=i===0;return x})}
 // casas: en qué signo empieza, dónde está su guía, quién vive en ella y quién la mira. Textos: textos_casas.txt, textos_regentes.txt y textos_planetas_casa.txt
 function casa(c,n){const C=LM.casas[n-1],z=(c.L+n-1)%12,g=c.senor(n),o=c.ocupa(n),q=K7O.filter(k=>c.miraS(k,z));
  return el('details',{},el('summary',{},el('b',{},`${n}. ${C.t}`),` en ${SIG[z]}`,el('small',{},o.length?`Con ${une(o.map(ar))}`:C.q)),
