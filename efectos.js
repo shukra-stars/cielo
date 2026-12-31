@@ -17,6 +17,8 @@ if(!quieto&&'IntersectionObserver'in window){const SUBE='.sube,#moT dl>div,#ofT 
  busca(document);const oj=new IntersectionObserver(l=>{for(const e of l)e.target.classList.toggle('vi',e.isIntersecting)});let pe=false;const C=document.getElementById('carta');if(C)new MutationObserver(()=>{if(!pe){pe=true;queueMicrotask(()=>{pe=false;busca(C);const r=C.querySelector('.dj-r:not([data-oj])');if(r){r.dataset.oj='';oj.observe(r)}})}}).observe(C,{childList:true,subtree:true})}
 // ---- la luz que sigue al ratón dentro de cada tarjeta
 if(matchMedia('(hover:hover)').matches&&!quieto){let u=null,pe=false;addEventListener('pointermove',e=>{u=e;if(pe)return;pe=true;requestAnimationFrame(()=>{pe=false;const t=u.target.closest?.('.fi-n>button,.lg-t1,#lgT dl>div,#moT dl>div,#ofT dl>div,#almT dl>div,.yo,.bh-t,.un,.fich>details,.en-t,.en-g,#notas>div>div,.ex a,.lg-vd,#ruedaS');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',u.clientX-r.left+'px');t.style.setProperty('--my',u.clientY-r.top+'px')})},{passive:true})}
+// ---- en las tablas de astros se toca la fila entera: hace lo mismo que el nombre. Los demás botones de la fila siguen con lo suyo
+document.addEventListener('click',e=>{const r=e.target.closest?.('#lista tr,#filas tr');if(!r||e.target.closest('button,a,.glo')||String(getSelection()))return;r.querySelector('.li-a,.ir')?.click()});
 // ==== lo que enseña ====
 const hace=(t,a,...h)=>{const e=document.createElement(t);for(const k in a)k in e?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h);return e},K=document.getElementById('carta');
 // ---- palabras que se tocan y se explican. Solo la primera vez en cada tarjeta, para no llenar el texto de rayas
